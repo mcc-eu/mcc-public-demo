@@ -1,0 +1,89 @@
+{
+  "_comment": "Synthetic enterprise audit findings for the public demo. Invented company, people and numbers. Personal codes below fail the control-digit check on purpose, so they cannot belong to a real person. AI values are PRECOMPUTED fixtures.",
+  "records": [
+    {
+      "record_id": "AUD-001",
+      "raw": {
+        "finding_id": "FIN-2026-001",
+        "date": "2026-03-14",
+        "department": "Pirkimai",
+        "amount": "12 450,00 EUR",
+        "risk": "auk\u0161ta",
+        "summary": "Sutartis pasira\u0161yta darbuotojo 30001010001 vardu be patvirtinimo."
+      },
+      "ai": {}
+    },
+    {
+      "record_id": "AUD-002",
+      "raw": {
+        "finding_id": "FIN-2026-002",
+        "date": "2026 m. kovo 20 d.",
+        "department": "Finansai",
+        "amount": "3.280,50 \u20ac",
+        "risk": "vidutin\u0117",
+        "summary": "S\u0105skaita apmok\u0117ta du kartus."
+      },
+      "ai": {}
+    },
+    {
+      "record_id": "AUD-003",
+      "raw": {
+        "finding_id": "FIN-2026-003",
+        "date": "2026-04-02",
+        "department": "IT",
+        "amount": "apie 3 t\u016bkst.",
+        "risk": "svarbu",
+        "summary": "Programin\u0117s \u012frangos licencij\u0173 skaitas nesutampa su s\u0105skaitomis."
+      },
+      "ai": {
+        "amount": {"value": "3000.00", "confidence": 0.58},
+        "risk": {"value": "medium", "confidence": 0.77}
+      }
+    },
+    {
+      "record_id": "AUD-004",
+      "raw": {
+        "finding_id": "",
+        "date": "2026-02-30",
+        "department": "Personalas",
+        "amount": "840,00",
+        "risk": "\u017eema",
+        "summary": "Atostogu s\u0105ra\u0161as patvirtintas po darbuotojo 40205150002 reikalavimo."
+      },
+      "ai": {
+        "finding_id": {"value": "FIN-2026-004", "confidence": 0.52},
+        "date": {"value": "2026-02-28", "confidence": 0.74}
+      }
+    },
+    {
+      "record_id": "AUD-005",
+      "raw": {
+        "finding_id": "FIN-2026-005",
+        "date": "2026-05-11",
+        "department": "Logistika",
+        "amount": "56 000,00 EUR",
+        "risk": "kritin\u0117",
+        "summary": "Sand\u0117lio likutis ma\u017eesnis nei apskaitoje, skirtumas 56 000 EUR."
+      },
+      "ai": {}
+    },
+    {
+      "record_id": "AUD-006",
+      "raw": {
+        "finding_id": "FIN-2026-006",
+        "date": "2026-06-01",
+        "department": "Pardavimai",
+        "amount": "1 200,00 EUR",
+        "risk": "low",
+        "summary": "Nuolaidos nepatvirtintos vadovo, atsakingas 35507200003."
+      },
+      "ai": {}
+    }
+  ],
+  "human": {
+    "AUD-003|amount": {"value": "3200.00", "note": "Reviewer used the invoice total."},
+    "AUD-003|risk": {"accept": true, "note": "Medium agreed."},
+    "AUD-004|finding_id": {"value": "FIN-2026-004", "note": "Next number in sequence."},
+    "AUD-004|date": {"accept": true, "note": "Last valid day of February."}
+  }
+}

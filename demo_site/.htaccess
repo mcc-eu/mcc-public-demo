@@ -1,0 +1,44 @@
+# MCC public demo. Module: demo_site/.htaccess. Version 1.3.0. Date 2026-11-26.
+# Purpose: security headers, no directory listing, no indexing. Static files only.
+# Hostinger (LiteSpeed/Apache). Upload to the folder that serves /demo/.
+
+Options -Indexes
+DirectoryIndex index.html
+ServerSignature Off
+# The page uses Lithuanian letters in demo.js: serve text files as UTF-8.
+AddDefaultCharset UTF-8
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# A LimitExcept block with "Require all denied" was removed on purpose (2026-11-25): on the Hostinger
+# server it made every request, including GET, answer 403. Static files accept no other methods anyway.
+
+# Browsers must ask again before reusing scripts and styles (the host default was 7 days, so visitors saw old
+# versions after an update). The page also adds ?v=<version> to the asset addresses.
+<IfModule mod_expires.c>
+  ExpiresActive Off
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|svg|json)$">
+    Header always set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# Hidden files and build manifests are not served.
+<FilesMatch "^\.(?!htaccess$)">
+  Require all denied
+</FilesMatch>
+
+# Access: the demonstration is open (no login). It holds synthetic data only, makes no external requests and is not
+# indexed (X-Robots-Tag above). Decision of 2026-11-26: the Basic Auth gate was removed because it protected nothing
+# and kept evaluators away. If a gate is ever needed again, use Basic Auth with the password file OUTSIDE public_html.

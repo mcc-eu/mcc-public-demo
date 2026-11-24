@@ -1,0 +1,1103 @@
+{
+  "version": "1.2.21",
+  "last_updated": "2026-09-11",
+  "description": "Canonical mapping from source Excel columns to MCC standard fields. Dual-key: parent_object_id / Pagrindinio objekto ID.",
+  "STANDARTIZUOTI_RAKTAI": {
+    "PAVADINIMAS": [
+      "Pavadinimas",
+      "pavadinimas",
+      "Pavadinimas / Title",
+      "Pavadinimas (lietuvių k.)",
+      "Objekto pavadinimas",
+      "Eksponato pavadinimas",
+      "Pavadinimas LT",
+      "title",
+      "Dirbinio pavadinimas"
+    ],
+    "APRASAS": [
+      "Aprašymas",
+      "aprašymas",
+      "Aprašas",
+      "Aprašymas / Description",
+      "description",
+      "Dirbinio aprašas (arba išsamesnis dirbinio aprašymas)"
+    ],
+    "INVENTORINIS_NR": [
+      "Inventorinis numeris",
+      "Inventorinis Nr.",
+      "Inv. Nr.",
+      "Inv.Nr.",
+      "Inventorinis",
+      "Inventorinio numeris",
+      "Inventorinis numeris / Inventory number",
+      "Mokslinio inventoriaus šifras",
+      "VRA"
+    ],
+    "PIRMINES_APSKAITOS_NR": [
+      "Pirminės apskaitos numeris",
+      "Pirminis numeris",
+      "Pirm. apsk. nr.",
+      "Pirminės apskaitos Nr.",
+      "Pirminės apskaitos numeris / Primary number",
+      "GEK",
+      "GEK numeris"
+    ],
+    "MIX_MEDZIAGA_TECHNIKA": [
+      "Medžiaga / technika",
+      "Medžiaga, technika",
+      "Medžiaga / Technika",
+      "Medžiaga",
+      "Technika",
+      "Materija",
+      "Materialas",
+      "Medžiagos",
+      "Material",
+      "Medžiaga ir technika"
+    ],
+    "MIX_MATMENYS_SVORIS": [
+      "Matmenys / svoris",
+      "Matmenys",
+      "Matmenys / Svoris",
+      "Išmatavimai",
+      "Dydis",
+      "Matmuo",
+      "Išmatavimai / svoris",
+      "Matmenys ir svoris (tauriesiems metalams)"
+    ],
+    "MIX_DATA_DARBUOTOJAS": [
+      "Autorius / gamintojas",
+      "Autorius",
+      "Gamintojas",
+      "Meistras",
+      "Dailininkas",
+      "Autorius (-ai)",
+      "Kūrėjas",
+      "Autorius / Gamintojas",
+      "creator"
+    ],
+    "TIKSLI_RADIMO_VIETA": [
+      "Radimo vieta",
+      "Vieta",
+      "Kilmė",
+      "Provenance",
+      "Radimo aplinkybės",
+      "Istorinė vieta",
+      "Radimo vieta / Place",
+      "place"
+    ],
+    "SAUGOJIMO_VIETA": [
+      "Saugojimo vieta",
+      "Saugojimas",
+      "Laikymo vieta",
+      "Fondas",
+      "Saugykla"
+    ],
+    "BUKLE": [
+      "Būklė",
+      "būklė",
+      "State",
+      "Konservavimo būklė",
+      "Fizinė būklė",
+      "Būklės įvertinimas",
+      "Būklė (tvirtinama parašu)"
+    ],
+    "MIX_ISIGIJIMO_BUDAS_DOKUMENTAS": [
+      "Įsigijimo būdas / dokumentas",
+      "Įsigijimo būdas",
+      "Įsigijimas",
+      "Akto numeris",
+      "Dokumentas",
+      "Įsigijimo dokumentas",
+      "Gauta iš",
+      "Iš ko, kokiu būdu ir pagal kokius dokumentus eksponatas gautas, akto data ir Nr."
+    ],
+    "ISIGIJIMO_KAINA_EUR": [
+      "Įsigijimo kaina",
+      "Kaina",
+      "Vertė",
+      "Įsigijimo kaina EUR",
+      "Įsigijimo kaina / Value",
+      "Kaina (Eur.)",
+      "Kaina (perkant), pirkimo komisijos akto Nr."
+    ],
+    "PASTABOS": [
+      "Pastabos. Daikto buvimo vieta (įrašas pieštuku). Laikinas perdavimo, nurašymo aktas ar kitas dokumentas, jo data ir Nr.",
+      "Pastabos. Daikto buvimo vieta (įrašas pieštuku). Laikinas perdavimo, nurašymo aktas ar kitas dokumentas, jo data ir Nr",
+      "Daikto buvimo vieta",
+      "įrašas pieštuku",
+      "Pastabos",
+      "Notes",
+      "Kita informacija",
+      "Papildoma informacija",
+      "Judėjimo pastabos",
+      "Kainos formulė"
+    ],
+    "DATA": [
+      "Data",
+      "Sukūrimo data",
+      "Sukurta",
+      "Laikotarpis",
+      "Periodas",
+      "Data / laikotarpis",
+      "Sukūrimo metai",
+      "data"
+    ],
+    "NUOTRAUKOS_URL": [
+      "Nuotraukos URL",
+      "Vaizdo URL",
+      "URL",
+      "Nuoroda",
+      "Vaizdas",
+      "Nuotrauka"
+    ],
+    "OBJEKTO_TIPAS": [
+      "Objekto tipas",
+      "Tipas",
+      "Rūšis",
+      "Kategorija",
+      "Eksponato tipas"
+    ],
+    "SUVEDIMO_INFO": [
+      "Įrašo data, darbuotojas",
+      "Duomenų suvestinės data ir autorė"
+    ],
+    "KITI_NUMERIAI": [
+      "Inventorinis Nr."
+    ],
+    "MIX_PAVADINIMAS_APRASAS": [
+      "Eksponato pavadinimas ir aprašymas"
+    ],
+    "KIEKIS": [
+      "Eksponatų kiekis",
+      "Vnt."
+    ],
+    "PARENT_OBJECT_ID": [
+      "Pagrindinio objekto ID",
+      "parent_object_id",
+      "Pagrindinis objektas",
+      "Pagrindinio objekto identifikatorius",
+      "Tevinio objekto ID"
+    ],
+    "DC_CREATOR_ROLE": [
+      "Objekto autoriaus vaidmuo",
+      "dc:creator_role",
+      "Autoriaus vaidmuo"
+    ],
+    "DC_CONTRIBUTOR_ROLE": [
+      "Kitu asmenu vaidmenys",
+      "Kitų asmenų vaidmenys",
+      "dc:contributor_role"
+    ]
+  },
+  "NO_DATA_LEFT_BEHIND": {
+    "enabled": true,
+    "unmapped_columns_fallback_target": "dc:description",
+    "limis_description_path": "skyrius_06_eksponato_duomenys.aprasymas",
+    "edm_apply": false,
+    "fallback_formatting_template": "[{column_name}: {value}]",
+    "unmapped_bag_key": "UNMAPPED_SOURCE_COLUMNS",
+    "skip_empty": true,
+    "skip_if_value_in_target": true,
+    "min_duplicate_value_length": 12,
+    "value_pipe_replacement": " | ",
+    "internal_key_prefixes": [
+      "_"
+    ],
+    "redact_key_substrings": [
+      "password",
+      "api_key",
+      "secret",
+      "token"
+    ],
+    "skip_values": [
+      "Nenurodyta"
+    ],
+    "append_std_fields": [
+      {
+        "key": "KIEKIS",
+        "column_name": "Kiekis"
+      }
+    ],
+    "append_limis_paths": [
+      {
+        "path": "skyrius_06_eksponato_duomenys.pastabos",
+        "column_name": "Pastabos"
+      },
+      {
+        "path": "skyrius_06_eksponato_duomenys.radimo_aplinkybes",
+        "column_name": "Radimo vieta"
+      },
+      {
+        "path": "skyrius_06_eksponato_duomenys.saugojimo_vieta_muziejus",
+        "column_name": "Saugojimo vieta"
+      },
+      {
+        "path": "skyrius_05_apskaitos_aktai.isigijimo_budas",
+        "column_name": "Įsigijimo šaltinis",
+        "cut_regex": "\\s+(?:priėmimo[- ]perdavimo\\s+)?akt[ąaųs]?\\b.*"
+      },
+      {
+        "path": "skyrius_05_apskaitos_aktai.akto_darbuotojas",
+        "column_name": "Įrašo darbuotojas"
+      }
+    ]
+  },
+  "DITTO_RESOLUTION": {
+    "_comment": "DEC-048. Forward-fill ditto cells from the previous row of the SAME source file, before the combined description is built. A ditto with nothing to copy becomes empty, so no bracket block is created.",
+    "enabled": true,
+    "dash_chars": "‐‑‒–—―−﹘﹣－",
+    "slash_chars": "⁄∕／",
+    "marker_words": [
+      "ditto",
+      "dito"
+    ],
+    "placeholder_values": [
+      "null",
+      "nan",
+      "none",
+      "nėra",
+      "nera",
+      "n/a",
+      "-"
+    ],
+    "forward_fill_std_keys": [
+      "TIKSLI_RADIMO_VIETA",
+      "SAUGOJIMO_VIETA",
+      "MIX_MEDZIAGA_TECHNIKA"
+    ],
+    "group_by": "source_file",
+    "provenance": {
+      "_comment": "DEC-054. CMS-only debug trail in column_audit (never in EDM/LIMIS export, DEC-006). source = label_template with the Excel row number the value was inherited from.",
+      "enabled": true,
+      "audit_key": "ditto_provenance",
+      "label_template": "inherited_row_{row}"
+    }
+  },
+  "NDLB_CLEANUP": {
+    "_comment": "DEC-048. Applied to the combined LIMIS description and to Pastabos. Formulas and placeholder noise are removed from output and kept only in the record audit (removed_noise). Tags are one per line.",
+    "enabled": true,
+    "dash_chars": "‐‑‒–—―−﹘﹣－",
+    "slash_chars": "⁄∕／",
+    "marker_words": [
+      "ditto",
+      "dito"
+    ],
+    "placeholder_values": [
+      "null",
+      "nan",
+      "none",
+      "nėra",
+      "nera",
+      "n/a",
+      "-"
+    ],
+    "tag_label_pattern": "[^\\[\\]:\\n]{1,40}",
+    "audit_key": "removed_noise",
+    "formula_patterns": [
+      "\\d+(?:[.,]\\d+)?\\s*[*×]\\s*\\([\\d\\s.,+\\-*/:×]+\\)(?:\\s*[:/÷]\\s*\\d+(?:[.,]\\d+)?)?",
+      "\\(\\s*\\d+(?:[.,]\\d+)?(?:\\s*[+\\-*/:×]\\s*\\d+(?:[.,]\\d+)?)+\\s*\\)\\s*[:/÷*×]\\s*\\d+(?:[.,]\\d+)?",
+      "\\d+(?:[.,]\\d+)?\\s*\\*\\s*\\d+(?:[.,]\\d+)?(?:\\s*[*:/+\\-]\\s*\\d+(?:[.,]\\d+)?)*"
+    ],
+    "box_patterns": [
+      "\\bd[ėe]ž\\w*\\s*(?:Nr\\.?\\s*)?\\d+\\w*"
+    ]
+  },
+  "DIMENSION_RULES": {
+    "_comment": "DEC-048. Explicit axis words near the numbers win. Otherwise the object kind decides: planar (oda, tekstile) = ilgis x plotis x storis, volumetric = aukstis x plotis x gylis. No cue = default_kind and the record is queued for review (no silent guess). Cues match at a word start.",
+    "enabled": true,
+    "number_pattern": "\\d+(?:[.,]\\d+)?",
+    "separator_pattern": "\\s*[x×]\\s*",
+    "unit_pattern": "\\s*cm",
+    "label_gap": 12,
+    "default_kind": "planar",
+    "ambiguous_to_review": true,
+    "axes": {
+      "aukstis": {
+        "key": "aukstis_cm",
+        "label": "Aukštis",
+        "stems": [
+          "aukšt",
+          "aukst"
+        ],
+        "unit": "cm"
+      },
+      "ilgis": {
+        "key": "ilgis_cm",
+        "label": "Ilgis",
+        "stems": [
+          "ilg"
+        ],
+        "unit": "cm"
+      },
+      "plotis": {
+        "key": "plotis_cm",
+        "label": "Plotis",
+        "stems": [
+          "plot",
+          "ploč"
+        ],
+        "unit": "cm"
+      },
+      "gylis": {
+        "key": "gylis_cm",
+        "label": "Gylis",
+        "stems": [
+          "gyl"
+        ],
+        "unit": "cm"
+      },
+      "storis": {
+        "key": "storis_cm",
+        "label": "Storis",
+        "stems": [
+          "stor"
+        ],
+        "unit": "cm"
+      },
+      "skersmuo": {
+        "key": "skersmuo_cm",
+        "label": "Skersmuo",
+        "stems": [
+          "skersm"
+        ],
+        "unit": "cm"
+      },
+      "svoris": {
+        "key": "svoris_g",
+        "label": "Svoris",
+        "stems": [
+          "svor"
+        ],
+        "unit": "g",
+        "label_gap": 16
+      }
+    },
+    "kind_axes": {
+      "planar": [
+        "ilgis",
+        "plotis",
+        "storis"
+      ],
+      "volumetric": [
+        "aukstis",
+        "plotis",
+        "gylis"
+      ]
+    },
+    "two_axis": {
+      "default": [
+        "ilgis",
+        "plotis"
+      ]
+    },
+    "kind_cues": {
+      "planar": [
+        "oda",
+        "odos",
+        "odin",
+        "tekstil",
+        "audin",
+        "audekl",
+        "popier",
+        "pergament",
+        "kaili",
+        "siuvin",
+        "diržas",
+        "dirželi",
+        "juost",
+        "apkal",
+        "lakšt",
+        "plokštel"
+      ],
+      "volumetric": [
+        "indas",
+        "indo",
+        "puod",
+        "vaza",
+        "butel",
+        "statul",
+        "skulptūr",
+        "rutuli",
+        "kubil",
+        "dubuo",
+        "dubens",
+        "taur",
+        "ąsot",
+        "žvakid",
+        "kamuol",
+        "figūr"
+      ]
+    },
+    "limis_output_order": [
+      "aukstis",
+      "ilgis",
+      "plotis",
+      "gylis",
+      "storis",
+      "skersmuo",
+      "svoris"
+    ]
+  },
+  "BATCH_TEMPLATE": {
+    "_comment": "DEC-048. Dossier complex batch template. Each value becomes one NDLB tag [label: value] in the LIMIS description of the selected records. fill_missing never replaces an existing tag; overwrite replaces the tag of the same label only. No EdmData / LIMIS column is added.",
+    "enabled": true,
+    "target_path": "skyrius_06_eksponato_duomenys.aprasymas",
+    "editable_path": "museum_output.limis_data.skyrius_06_eksponato_duomenys.aprasymas",
+    "session_key": "batch_template",
+    "default_mode": "fill_missing",
+    "modes": [
+      "fill_missing",
+      "overwrite"
+    ],
+    "max_value_length": 500,
+    "fields": [
+      {
+        "key": "fondas",
+        "label": "Fondas"
+      },
+      {
+        "key": "isigijimo_aktas",
+        "label": "Įsigijimo aktas"
+      },
+      {
+        "key": "tyrimu_ataskaita",
+        "label": "Tyrimų ataskaita"
+      },
+      {
+        "key": "literatura",
+        "label": "Literatūra"
+      }
+    ]
+  },
+  "DETERMINISTIC_FILTER": {
+    "_comment": "DEC-055. Model (LLM/OCR) output passes this deterministic filter before it is accepted. Critical fields that do not match their pattern are REJECTED (value cleared, source-data safeguards refill it) and reported; nothing is injected. Personal codes are MASKED, never rejected. Patterns and limits live here; only the checksum algorithm is in code.",
+    "enabled": true,
+    "year": {
+      "_comment": "YYYY, YYYY-MM, YYYY-MM-DD and a plain year range YYYY-YYYY. Calendar dates must be real.",
+      "patterns": [
+        "\\d{4}",
+        "\\d{4}-\\d{2}",
+        "\\d{4}-\\d{2}-\\d{2}",
+        "\\d{4}\\s?[-–]\\s?\\d{4}"
+      ],
+      "year_min": 1000,
+      "year_max": 2100,
+      "validate_calendar": true
+    },
+    "inventory": {
+      "_comment": "Inventory / accounting numbers (VRA-101, GEK 1953/13, 1622a/1): must contain a digit; letters, digits, space and . , ; : / - ( ) only.",
+      "pattern": "(?=.*\\d)[\\w .,;:/()–-]+",
+      "max_length": 120
+    },
+    "personal_code": {
+      "_comment": "Lithuanian personal code: 11 digits, first digit 1-6, plausible YYMMDD. require_checksum=false masks every plausible candidate (privacy first); true masks only codes with a valid control digit.",
+      "enabled": true,
+      "candidate_regex": "(?<!\\d)[1-6]\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{4}(?!\\d)",
+      "replacement": "[PERSONAL_CODE]",
+      "require_checksum": false
+    },
+    "fields": [
+      {
+        "path": "edm_data.dc:date",
+        "rule": "year"
+      },
+      {
+        "path": "edm_data.dcterms:created",
+        "rule": "year"
+      },
+      {
+        "path": "edm_data.dcterms:issued",
+        "rule": "year"
+      },
+      {
+        "path": "limis_data.skyrius_06_eksponato_duomenys.sukurimo_data",
+        "rule": "year"
+      },
+      {
+        "path": "limis_data.skyrius_06_eksponato_duomenys.pagaminimo_data",
+        "rule": "year"
+      },
+      {
+        "path": "limis_data.skyrius_06_eksponato_duomenys.bukles_data",
+        "rule": "year"
+      },
+      {
+        "path": "limis_data.skyrius_06_eksponato_duomenys.inventorinis_nr",
+        "rule": "inventory"
+      },
+      {
+        "path": "limis_data.skyrius_06_eksponato_duomenys.pirmines_apskaitos_nr",
+        "rule": "inventory"
+      },
+      {
+        "path": "limis_data.skyrius_06_eksponato_duomenys.spec_inventorinis_nr",
+        "rule": "inventory"
+      }
+    ]
+  },
+  "TERM_CONFIDENCE": {
+    "_comment": "DEC-054. Confidence of the term mapping (thesaurus, AI-assisted). >= auto_min: applied automatically. pending_min .. auto_min: applied as before but shown as AI pending (yellow badge) for operator confirmation. < pending_min: AI proposal is NOT applied (record stays as imported) and only kept in lod_enrichment_plan.",
+    "enabled": true,
+    "auto_min": 1.0,
+    "pending_min": 0.7
+  },
+  "PIPELINE_OUTPUT_CLEANUP": {
+    "_comment": "DEC-053. MuseumExcelPipeline cleanup. Off by default. When on, only top-level files matching removable_files are deleted; protected_files always win; sub-folders are never touched (other workflows stay safe).",
+    "default_cleanup": false,
+    "preserve_existing_payloads": true,
+    "payload_file": "dossier_payloads.json",
+    "removable_files": [
+      "MCC_EDM.json",
+      "MCC_EDM.xlsx",
+      "MCC_LIMIS.json",
+      "MCC_LIMIS.xlsx",
+      "export_edm.json",
+      "export_edm.xml"
+    ],
+    "protected_files": [
+      "dossier_payloads*.json",
+      "dossier_publish*.json",
+      "session_context.json"
+    ]
+  },
+  "EDM_EXPORT": {
+    "_comment": "DEC-048. Additional EDM files export_edm.json (JSON-LD) and export_edm.xml (RDF/XML). MCC_EDM.json is not touched. Every property comes from EdmData 36; nothing new is invented. Prefixes in properties must exist in namespaces.",
+    "enabled": true,
+    "export_dir": "data/output",
+    "json_filename": "export_edm.json",
+    "xml_filename": "export_edm.xml",
+    "data_provider": "MCC Demo Museum",
+    "default_rights": "http://rightsstatements.org/vocab/InC/1.0/",
+    "default_edm_type": "IMAGE",
+    "valid_edm_types": [
+      "IMAGE",
+      "VIDEO",
+      "SOUND",
+      "TEXT",
+      "3D"
+    ],
+    "default_language": "lit",
+    "edm_id_uri_template": "urn:mcc-demo:valuables:{gek_id}",
+    "edm_aggregation_uri_template": "urn:mcc-demo:aggregation:{gek_id}",
+    "cho_uri_template": "urn:mcc:cho:{id}",
+    "aggregation_uri_template": "urn:mcc:aggregation:{id}",
+    "skip_values": [
+      "unknown",
+      "neįrašyta",
+      "nenurodyta",
+      "none",
+      "null",
+      "nan"
+    ],
+    "namespaces": {
+      "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "dc": "http://purl.org/dc/elements/1.1/",
+      "dcterms": "http://purl.org/dc/terms/",
+      "edm": "http://www.europeana.eu/schemas/edm/",
+      "ore": "http://www.openarchives.org/ore/terms/"
+    },
+    "cho_fields": [
+      {
+        "edm": "dc:title",
+        "kind": "lang"
+      },
+      {
+        "edm": "dcterms:alternative",
+        "kind": "text"
+      },
+      {
+        "edm": "dc:description",
+        "kind": "lang",
+        "clean": "public_description"
+      },
+      {
+        "edm": "dc:identifier",
+        "kind": "list",
+        "split": ";"
+      },
+      {
+        "edm": "dcterms:isPartOf",
+        "kind": "text"
+      },
+      {
+        "edm": "dc:type",
+        "kind": "text"
+      },
+      {
+        "edm": "dc:format",
+        "kind": "list",
+        "split": ","
+      },
+      {
+        "edm": "dc:date",
+        "kind": "text"
+      },
+      {
+        "edm": "dc:language",
+        "kind": "text"
+      },
+      {
+        "edm": "dc:publisher",
+        "kind": "text"
+      },
+      {
+        "edm": "dcterms:medium",
+        "kind": "list",
+        "split": ","
+      },
+      {
+        "edm": "dcterms:extent",
+        "kind": "text"
+      },
+      {
+        "edm": "dc:subject",
+        "kind": "list",
+        "split": ";"
+      },
+      {
+        "edm": "dc:creator",
+        "kind": "list",
+        "split": ";"
+      },
+      {
+        "edm": "dc:contributor",
+        "kind": "list",
+        "split": ";"
+      },
+      {
+        "edm": "dcterms:spatial",
+        "kind": "text"
+      },
+      {
+        "edm": "dcterms:created",
+        "kind": "text"
+      },
+      {
+        "edm": "dcterms:issued",
+        "kind": "text"
+      }
+    ],
+    "aggregation_fields": [
+      {
+        "edm": "edm:isShownAt",
+        "kind": "uri"
+      }
+    ]
+  },
+  "EDM_TARGET_FIELDS": {
+    "PAVADINIMAS": "dc:title",
+    "APRASAS": "dc:description",
+    "MIX_DATA_DARBUOTOJAS": "dc:creator",
+    "DATA": "dcterms:created",
+    "TIKSLI_RADIMO_VIETA": "dcterms:spatial",
+    "MIX_MEDZIAGA_TECHNIKA": "dcterms:medium",
+    "MIX_MATMENYS_SVORIS": "dcterms:extent",
+    "NUOTRAUKOS_URL": "edm:isShownAt",
+    "OBJEKTO_TIPAS": "dc:type",
+    "PARENT_OBJECT_ID": "parent_object_id",
+    "DC_CREATOR_ROLE": "dc:creator_role",
+    "DC_CONTRIBUTOR_ROLE": "dc:contributor_role"
+  },
+  "RECORD_ID_PRIORITY": [
+    "PIRMINES_APSKAITOS_NR",
+    "INVENTORINIS_NR"
+  ],
+  "CLASSIFIER_FIELDS": {
+    "MIX_MEDZIAGA_TECHNIKA": {
+      "purpose": "Term matching only - map free text to official LIMIS material/technique classifier",
+      "rag_kb_sources": [
+        "Medžiagos.xls",
+        "Atlikimo, pagaminimo technikos.xls"
+      ],
+      "examples": {
+        "oda": {
+          "term_lt": "oda",
+          "classifier": "Medžiagos"
+        },
+        "medis": {
+          "term_lt": "mediena",
+          "classifier": "Medžiagos"
+        },
+        "porcelianas": {
+          "term_lt": "porcelianas",
+          "classifier": "Medžiagos"
+        }
+      },
+      "warning": "DO NOT invent materials. Only normalize known terms."
+    },
+    "TIKSLI_RADIMO_VIETA": {
+      "purpose": "Term matching only - normalize place names",
+      "rag_kb_sources": [
+        "Archeologinės radimvietės ir paminklai.xls"
+      ],
+      "warning": "DO NOT invent locations. Only normalize known toponyms."
+    }
+  },
+  "LIMIS_TERM_MAPPING": {
+    "technique_terms": [
+      "drožyba",
+      "drožimas",
+      "drozimas",
+      "gręžimas",
+      "grezimas",
+      "kirpimas",
+      "siuvimas",
+      "kalimas",
+      "liejyba",
+      "liejimas",
+      "kaldinimas",
+      "poliravimas",
+      "tekinimas",
+      "pynimas",
+      "audimas",
+      "spaudimas",
+      "štampavimas",
+      "stampavimas",
+      "graviravimas",
+      "lipdymas",
+      "emaliavimas",
+      "kalyba",
+      "kalstymas",
+      "kniedijimas",
+      "profiliavimas"
+    ],
+    "technique_aliases": {
+      "drožimas": "drožyba",
+      "drozimas": "drožyba",
+      "liejimas": "liejyba",
+      "kalimas": "kalyba"
+    },
+    "technique_alias_hold_cues": {
+      "drožimas": [
+        "ruošin",
+        "fragment",
+        "nulūž",
+        "nuluž",
+        "nuskil"
+      ],
+      "drozimas": [
+        "ruošin",
+        "fragment",
+        "nulūž",
+        "nuluž",
+        "nuskil"
+      ]
+    },
+    "profile_overrides": {
+      "_comment": "Optional per-client overrides merged over this block when a term profile is active. Empty in the public demo."
+    },
+    "technique_cues": {
+      "įpjovim": "kirpimas",
+      "ipjovim": "kirpimas",
+      "siuvimo žym": "siuvimas",
+      "siuvimo siūl": "siuvimas",
+      "kniedel": "kniedijimas",
+      "kniedėm": "kniedijimas",
+      "kniedem": "kniedijimas",
+      "profiliuot": "profiliavimas"
+    },
+    "description_term_scan": {
+      "min_cue_length": 5,
+      "min_token_length": 4,
+      "source_keys": [
+        "APRASAS"
+      ],
+      "negation_words": [
+        "be",
+        "nėra",
+        "nera",
+        "nėr",
+        "ner",
+        "neišlikę",
+        "neišlike",
+        "neišlikusios",
+        "neišlikusių",
+        "neišlikęs",
+        "neislikes"
+      ],
+      "negation_prefixes": [
+        "ne"
+      ],
+      "negation_fillers": [
+        "jokių",
+        "jokio",
+        "jokios",
+        "jokie",
+        "joks",
+        "jokią",
+        "išlikę",
+        "išlike",
+        "išlikusios",
+        "išlikusių",
+        "išlikęs",
+        "beveik"
+      ],
+      "negation_lookback_tokens": 4,
+      "clause_break_chars": ".;!?\n",
+      "llm_add_techniques": false
+    },
+    "excluded_techniques": [
+      "konservavimas",
+      "restauravimas"
+    ],
+    "excluded_material_terms": [
+      "žiedas",
+      "augalas",
+      "gėlė",
+      "gele",
+      "žemė",
+      "zeme",
+      "šaknis",
+      "saknis"
+    ],
+    "aliases": {
+      "leather": "oda",
+      "wood": "mediena",
+      "bone": "kaulas",
+      "gold": "auksas",
+      "silver": "sidabras",
+      "iron": "geležis",
+      "glass": "stiklas",
+      "clay": "molis",
+      "amber": "gintaras"
+    },
+    "object_type_terms": [],
+    "object_type_aliases": {
+      "atraiza": "atraiža",
+      "dirbinys": "neaiškios paskirties dirbinys",
+      "rankenėlė": "rankena",
+      "rankenele": "rankena",
+      "kriaunos": "peilio rankena"
+    },
+    "object_type_sources": [
+      "Muziejinių vertybių, komplektų, grupių tipai.xls"
+    ],
+    "classifier_indexing": {
+      "name_column_prefix": "pavadinimas",
+      "alias_column_marker": "alutin",
+      "alias_split_pattern": "[,;|/]",
+      "parenthetical_head_alias": true
+    },
+    "output_title_case_columns": [
+      "Muziejinės vertybės tipas",
+      "Sritis"
+    ],
+    "llm_mentioned_term_limit": 40,
+    "lithuanian_morphology": {
+      "min_stem_length": 2,
+      "noun_endings": [
+        "is",
+        "as",
+        "us",
+        "uo",
+        "ė",
+        "a"
+      ],
+      "inflection_suffixes": [
+        "iams",
+        "ams",
+        "omis",
+        "ais",
+        "ies",
+        "os",
+        "ės",
+        "io",
+        "ių",
+        "ui",
+        "us",
+        "ų",
+        "ą",
+        "ę",
+        "į",
+        "u",
+        "o"
+      ],
+      "adjective_suffixes": [
+        "iniai",
+        "inės",
+        "inio",
+        "iniu",
+        "inis",
+        "inė",
+        "inę",
+        "inį",
+        "ine",
+        "ini",
+        "iška",
+        "iškas",
+        "iški",
+        "iškos"
+      ]
+    },
+    "title_sanitization": {
+      "appendage_prepositions": [
+        "su"
+      ],
+      "genitive_suffixes": [
+        "ies",
+        "ių",
+        "io",
+        "os",
+        "ės",
+        "ų",
+        "o"
+      ],
+      "min_token_length": 4
+    },
+    "material_sources": [
+      "Medžiagos.xls"
+    ],
+    "technique_sources": [
+      "Atlikimo, pagaminimo technikos.xls"
+    ],
+    "sritis_sources": [
+      "Sritys.xls"
+    ]
+  },
+  "LOD_TERM_URIS": {
+    "oda": "http://www.wikidata.org/entity/Q286",
+    "kaulas": "http://www.wikidata.org/entity/Q847224",
+    "mediena": "http://www.wikidata.org/entity/Q287",
+    "medis": "http://www.wikidata.org/entity/Q287",
+    "auksas": "http://www.wikidata.org/entity/Q897",
+    "sidabras": "http://www.wikidata.org/entity/Q1090",
+    "varis": "http://www.wikidata.org/entity/Q753",
+    "vario lydinys": "http://www.wikidata.org/entity/Q518350",
+    "žalvaris": "http://www.wikidata.org/entity/Q39782",
+    "zalvaris": "http://www.wikidata.org/entity/Q39782",
+    "bronza": "http://www.wikidata.org/entity/Q34095",
+    "geležis": "http://www.wikidata.org/entity/Q677",
+    "gelezis": "http://www.wikidata.org/entity/Q677",
+    "plienas": "http://www.wikidata.org/entity/Q11427",
+    "stiklas": "http://www.wikidata.org/entity/Q11469",
+    "molis": "http://www.wikidata.org/entity/Q42302",
+    "porcelianas": "http://www.wikidata.org/entity/Q130693",
+    "gintaras": "http://www.wikidata.org/entity/Q43010",
+    "linas": "http://www.wikidata.org/entity/Q47028",
+    "liejimas": "http://www.wikidata.org/entity/Q496098",
+    "liejyba": "http://www.wikidata.org/entity/Q496098",
+    "kalimas": "http://www.wikidata.org/entity/Q211176",
+    "kirpimas": "http://www.wikidata.org/entity/Q388208",
+    "siuvimas": "http://www.wikidata.org/entity/Q652122",
+    "drožimas": "http://www.wikidata.org/entity/Q244387",
+    "drožyba": "http://www.wikidata.org/entity/Q244387",
+    "drozimas": "http://www.wikidata.org/entity/Q244387",
+    "gręžimas": "http://www.wikidata.org/entity/Q1254944",
+    "grezimas": "http://www.wikidata.org/entity/Q1254944"
+  },
+  "MATERIAL_LEMMAS": {
+    "oda": "oda",
+    "odos": "oda",
+    "odai": "oda",
+    "odin": "oda",
+    "odinis": "oda",
+    "odinė": "oda",
+    "odine": "oda",
+    "odiniai": "oda",
+    "odinės": "oda",
+    "odines": "oda",
+    "odinį": "oda",
+    "odini": "oda",
+    "odinę": "oda",
+    "kaulas": "kaulas",
+    "kaulo": "kaulas",
+    "kaului": "kaulas",
+    "kaulą": "kaulas",
+    "kaula": "kaulas",
+    "kaulinis": "kaulas",
+    "kaulinė": "kaulas",
+    "kauline": "kaulas",
+    "mediena": "mediena",
+    "medienos": "mediena",
+    "medis": "mediena",
+    "medžio": "mediena",
+    "medzio": "mediena",
+    "medinis": "mediena",
+    "medinė": "mediena",
+    "medine": "mediena",
+    "auksas": "auksas",
+    "aukso": "auksas",
+    "auksinis": "auksas",
+    "auksinė": "auksas",
+    "auksine": "auksas",
+    "sidabras": "sidabras",
+    "sidabro": "sidabras",
+    "sidabrinis": "sidabras",
+    "sidabrinė": "sidabras",
+    "sidabrine": "sidabras",
+    "varis": "varis",
+    "vario": "varis",
+    "žalvaris": "žalvaris",
+    "zalvaris": "žalvaris",
+    "bronza": "bronza",
+    "bronzos": "bronza",
+    "geležis": "geležis",
+    "gelezis": "geležis",
+    "geležies": "geležis",
+    "plienas": "plienas",
+    "plieno": "plienas",
+    "stiklas": "stiklas",
+    "stiklo": "stiklas",
+    "molis": "molis",
+    "molio": "molis",
+    "porcelianas": "porcelianas",
+    "porceliano": "porcelianas",
+    "gintaras": "gintaras",
+    "gintaro": "gintaras",
+    "linas": "linas",
+    "lino": "linas",
+    "siūlas": "siūlai",
+    "siulas": "siūlai",
+    "siūlo": "siūlai",
+    "siulo": "siūlai",
+    "siūlai": "siūlai",
+    "siulai": "siūlai",
+    "siūlų": "siūlai",
+    "siulu": "siūlai",
+    "siūlus": "siūlai",
+    "siulus": "siūlai"
+  },
+  "INTERNAL_ALIASES": {
+    "record_id": [
+      "PIRMINES_APSKAITOS_NR"
+    ],
+    "title": [
+      "PAVADINIMAS",
+      "MIX_PAVADINIMAS_APRASAS"
+    ],
+    "author": [
+      "MIX_DATA_DARBUOTOJAS",
+      "Autorius"
+    ],
+    "year": [
+      "DATA",
+      "dcterms:created",
+      "dc:date",
+      "Data"
+    ],
+    "material": [
+      "MIX_MEDZIAGA_TECHNIKA",
+      "Medžiaga ir technika"
+    ],
+    "dimensions": [
+      "MIX_MATMENYS_SVORIS",
+      "Matmenys"
+    ],
+    "acquisition_note": [
+      "MIX_ISIGIJIMO_BUDAS_DOKUMENTAS"
+    ],
+    "condition": [
+      "BUKLE",
+      "Būklė"
+    ],
+    "parent_object_id": [
+      "PARENT_OBJECT_ID",
+      "Pagrindinio objekto ID"
+    ],
+    "inventory_number": [
+      "INVENTORINIS_NR",
+      "Inventorinis numeris",
+      "Inventorinis Nr."
+    ]
+  }
+}

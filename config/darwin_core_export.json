@@ -1,0 +1,81 @@
+{
+  "_comment": "Darwin Core Archive export settings (modules/excel/darwin_core_export). All rules live here, none in code. Values below are synthetic demo defaults.",
+  "version": "1.0.0",
+  "term_base": "http://rs.tdwg.org/dwc/terms/",
+  "row_type": "http://rs.tdwg.org/dwc/terms/Occurrence",
+  "id_column": "occurrenceID",
+  "columns": [
+    "occurrenceID",
+    "basisOfRecord",
+    "institutionCode",
+    "scientificName",
+    "eventDate",
+    "country",
+    "countryCode",
+    "locality",
+    "recordedBy",
+    "habitat",
+    "license"
+  ],
+  "source_columns": {
+    "occurrenceID": "occurrenceID",
+    "scientificName": "scientificName",
+    "eventDate": "eventDate",
+    "country": "country",
+    "locality": "locality",
+    "recordedBy": "recordedBy",
+    "habitat": "habitat"
+  },
+  "constants": {
+    "basisOfRecord": "PreservedSpecimen",
+    "institutionCode": "MCC-DEMO",
+    "license": "http://creativecommons.org/licenses/by/4.0/legalcode"
+  },
+  "required": ["occurrenceID", "scientificName"],
+  "placeholders": ["", "-", "n/a", "unknown", "neirasyta"],
+  "country_codes": {
+    "lietuva": "LT",
+    "lithuania": "LT",
+    "latvija": "LV",
+    "latvia": "LV",
+    "estija": "EE",
+    "estonia": "EE",
+    "lenkija": "PL",
+    "poland": "PL"
+  },
+  "month_stems": {
+    "sausi": 1,
+    "vasari": 2,
+    "kov": 3,
+    "baland": 4,
+    "gegu": 5,
+    "birzel": 6,
+    "liep": 7,
+    "rugpjut": 8,
+    "rugsej": 9,
+    "spal": 10,
+    "lapkri": 11,
+    "gruod": 12
+  },
+  "taxon": {
+    "flag_missing_authorship": true,
+    "min_tokens_with_authorship": 3
+  },
+  "dataset": {
+    "package_id": "mcc-demo-herbarium-v1",
+    "title": "MCC demo herbarium occurrences (synthetic)",
+    "abstract": "Synthetic herbarium records generated for the Metadata Command Center public demo. No real specimens or institutions.",
+    "organization": "MCC Demo",
+    "language": "en",
+    "pub_date": "2026-11-24",
+    "license_name": "Creative Commons Attribution 4.0 (CC BY 4.0)",
+    "license_url": "http://creativecommons.org/licenses/by/4.0/"
+  },
+  "files": {
+    "occurrence": "occurrence.csv",
+    "meta": "meta.xml",
+    "eml": "eml.xml",
+    "archive": "dwc_archive.zip",
+    "provenance": "dwc_provenance.json"
+  }
+}

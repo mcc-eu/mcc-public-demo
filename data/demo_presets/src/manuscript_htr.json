@@ -1,0 +1,132 @@
+{
+  "_comment": "Synthetic HTR output for the public demo. Invented texts, names and places. Lithuanian letters are kept on purpose: the source text is never changed by the demo, and the SCRIPT rules (for example the box number filter) must work on real spelling. AI values are PRECOMPUTED fixtures (no model is run). Human decisions are fixtures too.",
+  "records": [
+    {
+      "record_id": "MS-DEMO-001",
+      "folio": "f. 1r",
+      "htr_text": "Garbus ūkvedys Jonas Testauskas rašo Test Dvaro ūkvedžiui apie javų pristatymą į klėtį.",
+      "raw": {
+        "title": "Laiškas dvaro ūkvedžiui dėl javų",
+        "date": "anno 1743 m. kovo 5 d.",
+        "creator": "",
+        "language": "",
+        "place": "",
+        "extent": "21 x 33 cm",
+        "description": "Laiškas dėl javų pristatymo į klėtį. Dėžė 3.\n[Kiekis: 1]\n[Pastabos: 30*(3+4+7):3]\n[Saugojimo vieta: MS-1]"
+      },
+      "ai": {
+        "creator": {"value": "Jonas Testauskas", "confidence": 0.84},
+        "language": {"value": "lit", "confidence": 0.93},
+        "place": {"value": "Test Dvaras", "confidence": 0.71}
+      }
+    },
+    {
+      "record_id": "MS-DEMO-002",
+      "folio": "f. 2v",
+      "htr_text": "Nežinomo autoriaus sąrašas kaimo mokesčių. Rankraštis be datos.",
+      "raw": {
+        "title": "Kaimo mokesčių sąrašas",
+        "date": "XVIII a. pabaiga",
+        "creator": "",
+        "language": "",
+        "place": "",
+        "extent": "aukštis 30 cm, plotis 20 cm",
+        "description": "Sąrašas be datos.\n[Kiekis: 1]"
+      },
+      "ai": {
+        "date": {"value": "1790-1799", "confidence": 0.66},
+        "language": {"value": "lit", "confidence": 0.97}
+      }
+    },
+    {
+      "record_id": "MS-DEMO-003",
+      "folio": "f. 3r",
+      "htr_text": "Ona Pavyzdinė, Pavyzdžių dvaras. 1801 m. gegužės 17 d.",
+      "raw": {
+        "title": "Kvitas už pristatytą audeklo ritinį",
+        "date": "1801-05-17",
+        "creator": "",
+        "language": "",
+        "place": "Pavyzdžių dvaras",
+        "extent": "12 x 8 cm",
+        "description": "Kvitas.\n[Kiekis: 1]\n[Pastabos: 12*(2+3):5]"
+      },
+      "ai": {
+        "creator": {"value": "Ona Pavyzdinė", "confidence": 1.0},
+        "language": {"value": "lit", "confidence": 1.0}
+      }
+    },
+    {
+      "record_id": "MS-DEMO-004",
+      "folio": "f. 4r",
+      "htr_text": "Raginimas sumokėti nuomą, datuotas neteisingai (vasario 31 d.).",
+      "raw": {
+        "title": "Nuomos mokesčio raginimas",
+        "date": "1799 m. 31 d. vasario",
+        "creator": "Petras Pavyzdys",
+        "language": "",
+        "place": "Test Dvaras",
+        "extent": "22 x 31 cm",
+        "description": "Raginimas.\n[Kiekis: 1]"
+      },
+      "ai": {
+        "date": {"value": "1799-02", "confidence": 0.80},
+        "language": {"value": "lit", "confidence": 0.95}
+      }
+    },
+    {
+      "record_id": "MS-DEMO-005",
+      "folio": "f. 5r",
+      "htr_text": "Ūkio išlaidų knyga, vienas sąsiuvinis.",
+      "raw": {
+        "title": "Ūkio išlaidų knyga",
+        "date": "1812",
+        "creator": "Jonas Testauskas",
+        "language": "",
+        "place": "Test Dvaras",
+        "extent": "30 x 20 x 4 cm",
+        "description": "Ūkio išlaidų knyga.\n[Kiekis: 1]"
+      },
+      "ai": {
+        "language": {"value": "lit", "confidence": 0.90}
+      }
+    },
+    {
+      "record_id": "MS-DEMO-006",
+      "folio": "f. 6v",
+      "htr_text": "[neįskaitoma] ... ūkio ... [neįskaitoma]",
+      "raw": {
+        "title": "",
+        "date": "1820",
+        "creator": "",
+        "language": "",
+        "place": "",
+        "extent": "",
+        "description": ""
+      },
+      "ai": {
+        "title": {"value": "Ūkio užrašų fragmentas", "confidence": 0.45},
+        "language": {"value": "lit", "confidence": 0.62}
+      }
+    }
+  ],
+  "human": {
+    "MS-DEMO-001|creator": {"accept": true, "note": "Matches the signature line."},
+    "MS-DEMO-001|language": {"accept": true, "note": "Confirmed."},
+    "MS-DEMO-001|place": {"accept": true, "note": "Place named in the text."},
+    "MS-DEMO-002|date": {"value": "1790-1799", "note": "Range accepted as stated by the reviewer."},
+    "MS-DEMO-002|creator": {"value": "Nežinomas autorius", "note": "Anonymous."},
+    "MS-DEMO-002|language": {"accept": true, "note": "Confirmed."},
+    "MS-DEMO-002|place": {"value": "Test Valsčius", "note": "Taken from the heading."},
+    "MS-DEMO-003|creator": {"accept": true, "note": "Matches the heading."},
+    "MS-DEMO-003|language": {"accept": true, "note": "Confirmed."},
+    "MS-DEMO-004|date": {"accept": true, "note": "Month precision only, day was invalid."},
+    "MS-DEMO-004|language": {"accept": true, "note": "Confirmed."},
+    "MS-DEMO-005|extent": {"accept": true, "note": "Planar book block, length x width x thickness."},
+    "MS-DEMO-005|language": {"accept": true, "note": "Confirmed."},
+    "MS-DEMO-006|title": {"value": "Ūkio užrašų fragmentas", "note": "Reviewer re-read the fragment."},
+    "MS-DEMO-006|creator": {"value": "Nežinomas autorius", "note": "Anonymous."},
+    "MS-DEMO-006|language": {"accept": true, "note": "Confirmed."},
+    "MS-DEMO-006|place": {"value": "Test Dvaras", "note": "From the collection context."}
+  }
+}

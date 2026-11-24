@@ -1,0 +1,192 @@
+/* MCC public demo. Module: demo_site/assets/style.css. Version 2.2.0. Date 2026-11-26.
+   Purpose: monochrome layout that matches the main site (same header, one logo, same buttons and colours).
+   Colour is used only for status: green = checked, amber = needs a person, red = no value, blue = links and focus.
+   Status is never colour alone: every chip also carries a symbol and a text label.
+   Themes: LIGHT by default like the main site, dark only when the page is opened with ?theme=dark.
+   Contrast (WCAG 2.1 AA): all text colours below are >= 4.5:1 on every surface listed in :root
+   (bg, panel, panel-2, hover, pressed); control borders (--ctl) and focus ring are >= 3:1.
+   No external fonts, images or imports (strict CSP). */
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel-2: #f5f5f5;
+  --hover: #ececec;
+  --pressed: #e8eef5;
+  --line: #d0d0d0;
+  --ctl: #858585;
+  --text: #1e1e1e;
+  --muted: #5a5a5a;
+  --ok: #2f6b2f;
+  --warn: #7a5f1d;
+  --err: #9c3b37;
+  --link: #44688f;
+  --accent: #44688f;
+  --focus: #3d6089;
+  --solid: #1a1a1a;
+  --solid-hover: #3a3a3a;
+  --on-solid: #ffffff;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Dark theme: only when the site asks for it (?theme=dark, set by the main site from its own switch). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #141414;
+  --panel: #1e1e1e;
+  --panel-2: #262626;
+  --hover: #333333;
+  --pressed: #2d3744;
+  --line: #3a3a3a;
+  --ctl: #8c8c8c;
+  --text: #e6e6e6;
+  --muted: #b0b0b0;
+  --ok: #86c086;
+  --warn: #d1b370;
+  --err: #e6a3a3;
+  --link: #8fb0d4;
+  --accent: #8fb0d4;
+  --focus: #8fb0d4;
+  --solid: #e6e6e6;
+  --solid-hover: #ffffff;
+  --on-solid: #141414;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { font-size: 16px; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--link); }
+h1, h2, h3 { margin: 0; font-weight: 700; }
+h1 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); line-height: 1.2; letter-spacing: -0.02em; }
+h2 { font-size: 1.05rem; }
+h3 { font-size: 0.95rem; margin: 1rem 0 0.4rem; }
+p { margin: 0.25rem 0; }
+code, .mono { font-family: var(--mono); font-size: 0.85rem; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: 16px; top: -100px; background: var(--solid); color: var(--on-solid); padding: 10px 16px; border-radius: 4px; font-weight: 700; z-index: 10; }
+.skip:focus { top: 16px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Header: the same bar as the main site ---------- */
+header.top { border-bottom: 1px solid var(--line); background: var(--bg); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
+.brand-group { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); flex: none; }
+.logo-svg { width: 40px; height: 40px; flex-shrink: 0; }
+.brand-title { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; line-height: 1.2; }
+.top-actions { display: flex; align-items: center; gap: 12px; }
+
+/* ---------- Buttons: outlined by default, solid for the one primary action ---------- */
+button, .btn {
+  font: inherit; font-weight: 600; font-size: 0.95rem; color: var(--text); background: transparent;
+  border: 1px solid var(--ctl); padding: 0.55rem 1.1rem; min-height: 2.5rem; border-radius: 4px; cursor: pointer;
+  text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; text-align: left;
+}
+button:hover, .btn:hover { border-color: var(--text); background: var(--hover); }
+.btn-primary, button.btn-primary { background: var(--solid); color: var(--on-solid); border-color: var(--solid); text-align: center; }
+.btn-primary:hover, button.btn-primary:hover { background: var(--solid-hover); border-color: var(--solid-hover); }
+button:disabled { color: var(--muted); cursor: not-allowed; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* Language switch: two joined buttons; the current one is solid (not colour alone: also bold). */
+.lang { display: flex; }
+.lang button { min-width: 3rem; justify-content: center; letter-spacing: 0.06em; border-radius: 0; }
+.lang button:first-child { border-radius: 4px 0 0 4px; border-right-width: 0; }
+.lang button:last-child { border-radius: 0 4px 4px 0; }
+.lang button[aria-pressed="true"] { background: var(--solid); color: var(--on-solid); border-color: var(--solid); }
+
+/* Tabs (examples, records): the current one has a border, a tint and a bar (not colour alone). */
+.tabs button { font-weight: 500; }
+.tabs button[aria-pressed="true"], .tabs button[aria-current="true"] { border-color: var(--link); background: var(--pressed); font-weight: 700; box-shadow: inset 4px 0 0 var(--link); }
+@media (forced-colors: active) { .tabs button[aria-pressed="true"], .tabs button[aria-current="true"] { outline: 2px solid; } }
+
+/* Equal blocks: the three examples and the six records sit on one grid (same width, same edges on every row),
+   the step buttons share the full width, Back and Next have the same minimum width. */
+#datasets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+#datasets button { justify-content: center; text-align: center; }
+#reclist { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+#reclist button { justify-content: space-between; }
+.stagenav button { min-width: 9rem; }
+
+/* ---------- Intro ---------- */
+.intro { padding: 48px 0 32px; border-bottom: 1px solid var(--line); }
+.intro h1 { margin-bottom: 16px; max-width: 24em; }
+.lead { font-size: 1.1rem; color: var(--muted); max-width: 46em; margin-bottom: 24px; }
+.note { color: var(--muted); font-size: 0.85rem; }
+#dataset-desc { margin-top: 12px; max-width: 50em; font-size: 0.95rem; }
+
+/* ---------- Steps: four connected buttons, the current one solid, then one sentence and one Next ---------- */
+.flow { padding: 32px 0 8px; }
+.steps { gap: 0; counter-reset: step; }
+.steps button { flex: 1 1 0; min-width: 9rem; border-radius: 0; border-right-width: 0; justify-content: flex-start; counter-increment: step; }
+.steps button:last-child { border-right-width: 1px; border-radius: 0 4px 4px 0; }
+.steps button:first-child { border-radius: 4px 0 0 4px; }
+.steps button::before { content: counter(step); display: inline-flex; width: 1.5rem; height: 1.5rem; flex: none; align-items: center; justify-content: center; border: 1px solid currentColor; border-radius: 50%; font-size: 0.8rem; font-family: var(--mono); }
+.steps button[aria-pressed="true"] { background: var(--solid); color: var(--on-solid); border-color: var(--solid); }
+.stage-desc { font-size: 1.1rem; margin: 20px 0 16px; max-width: 46em; min-height: 3.2rem; }
+.stagenav { align-items: center; }
+
+/* ---------- Record ---------- */
+.record { padding: 24px 0 24px; }
+.record h2 { margin-bottom: 12px; }
+.record .tabs { margin-bottom: 16px; }
+.decide { background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 12px 16px; margin: 16px 0 0; }
+.decide-count { font-weight: 700; margin-bottom: 8px; }
+.decide .btnrow { margin-bottom: 6px; }
+.tablewrap { overflow-x: auto; }
+.tablewrap table { min-width: 560px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+caption { text-align: left; color: var(--muted); padding-bottom: 8px; font-size: 0.85rem; }
+th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; text-align: left; }
+thead th { background: var(--panel-2); border-top: 1px solid var(--line); font-weight: 700; }
+tbody th { font-weight: 600; width: 16%; }
+td.src { white-space: pre-wrap; font-family: var(--mono); font-size: 0.85rem; width: 38%; }
+td .note { margin-top: 2px; }
+td .btnrow { margin-top: 8px; }
+td .choices button { font-weight: 500; font-size: 0.9rem; min-height: 2.25rem; padding: 0.35rem 0.8rem; }
+
+.chip { display: inline-block; border: 1px solid; border-radius: 2px; padding: 0 0.4rem; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; line-height: 1.5; }
+.chip.green { color: var(--ok); border-color: var(--ok); }
+.chip.amber { color: var(--warn); border-color: var(--warn); }
+.chip.red { color: var(--err); border-color: var(--err); }
+.chip.neutral { color: var(--muted); border-color: var(--muted); }
+.chip .sym { display: inline-block; min-width: 0.9em; text-align: center; font-weight: 700; }
+.status-ok { color: var(--ok); }
+.status-warn { color: var(--warn); }
+.status-ok .sym, .status-warn .sym { display: inline-block; min-width: 0.9em; font-weight: 700; }
+
+/* ---------- Result ---------- */
+.result { padding: 24px 0 64px; border-top: 1px solid var(--line); background: var(--panel-2); }
+.result h2 { margin-bottom: 12px; }
+.result-head { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+.seal { margin: 8px 0 16px; word-break: break-all; }
+.result .btn-primary { padding: 0.8rem 1.6rem; }
+.more { margin-top: 32px; }
+.more summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+dl.passport { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 0; }
+dl.passport dt { color: var(--muted); }
+dl.passport dd { margin: 0; font-family: var(--mono); font-size: 0.85rem; word-break: break-all; }
+.exports { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.exports li { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; align-items: baseline; }
+.langnote { margin-top: 16px; }
+
+.foot { border-top: 1px solid var(--line); padding: 20px 0 32px; }
+
+@media (max-width: 720px) {
+  .container { padding: 0 16px; }
+  .nav-inner { flex-wrap: wrap; padding: 12px 16px; }
+  .brand-title { font-size: 0.95rem; max-width: 9em; line-height: 1.25; }
+  .intro { padding: 32px 0 24px; }
+  #datasets { grid-template-columns: 1fr; }
+  #reclist { grid-template-columns: 1fr 1fr; }
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .steps button, .steps button:first-child, .steps button:last-child { border-radius: 4px; border-right-width: 1px; min-width: 0; }
+  dl.passport { grid-template-columns: 1fr; }
+  dl.passport dd { margin-bottom: 6px; }
+  .stage-desc { min-height: 0; }
+}

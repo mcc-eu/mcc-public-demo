@@ -1,0 +1,134 @@
+{
+  "_comment": "Settings for tools/build_demo_presets.py (public demo). Datasets are synthetic. The AI step is a PRECOMPUTED fixture, no model runs. Confidence thresholds are read from museum_schema_mapping.json -> TERM_CONFIDENCE; the fallback below is used only when that block is missing.",
+  "version": "1.1.0",
+  "schema_version": "1.0",
+  "issued_on": "2026-11-24",
+  "src_dir": "data/demo_presets/src",
+  "output_dir": "data/demo_output/public_demo",
+  "site": {
+    "src_dir": "demo_site",
+    "output_dir": "data/demo_output/site",
+    "manifest": "MANIFEST.sha256",
+    "external_ref_patterns": ["https?://", "@import", "//cdn\\.", "<script[^>]*>[^<\\s]"]
+  },
+  "ai_auto_accept": false,
+  "confidence_fallback": {"auto_min": 1.0, "pending_min": 0.70},
+  "disclaimer": "Demonstration with synthetic data. The AI step and the HUMAN decisions are precomputed fixtures. The passport is a demonstration of the format, not a legal certificate.",
+  "participants": [
+    {"id": "ai", "label": "AI", "role": "Proposes values from unstructured text. Never final.", "deterministic": false, "precomputed": true},
+    {"id": "script", "label": "SCRIPT", "role": "Applies deterministic rules and filters. Same input, same output.", "deterministic": true, "precomputed": false},
+    {"id": "human", "label": "HUMAN", "role": "Decides every amber and red item. Final authority.", "deterministic": false, "precomputed": true}
+  ],
+  "lights": {
+    "green": "Accepted by SCRIPT after the rules passed. An AI proposal is never accepted without a person.",
+    "amber": "Needs a human decision: ambiguous, in conflict, or any AI proposal.",
+    "red": "No usable value: rule failed and no confident suggestion.",
+    "neutral": "Optional field, empty."
+  },
+  "enum_maps": {
+    "risk": {
+      "aukšta": "high",
+      "vidutinė": "medium",
+      "žema": "low",
+      "kritinė": "critical",
+      "high": "high",
+      "medium": "medium",
+      "low": "low",
+      "critical": "critical"
+    }
+  },
+  "forbidden_local_file": "config/demo_forbidden.local.json",
+  "forbidden_patterns": [
+    "[A-Za-z]:\\\\",
+    "[\\w.+-]+@[\\w-]+\\.[A-Za-z]{2,}"
+  ],
+  "presets": [
+    {
+      "id": "manuscript",
+      "file": "preset_manuscript.json",
+      "title": "Historical manuscript (HTR transcript)",
+      "description": "Six folios of a synthetic manuscript. AI proposes missing fields from the transcript, SCRIPT normalises dates, dimensions and descriptions, HUMAN decides the rest.",
+      "source": {"kind": "json_records", "file": "manuscript_htr.json"},
+      "fields": [
+        {"id": "title", "label": "Title", "rule": "trim", "required": true},
+        {"id": "date", "label": "Date", "rule": "iso_date", "required": true},
+        {"id": "creator", "label": "Creator", "rule": "trim", "required": true},
+        {"id": "language", "label": "Language", "rule": "trim", "required": true},
+        {"id": "place", "label": "Place", "rule": "trim", "required": true},
+        {"id": "extent", "label": "Extent", "rule": "dimensions", "required": false},
+        {"id": "description", "label": "Description", "rule": "public_text", "required": false}
+      ],
+      "edm": {
+        "language_tag": "lit",
+        "edm_type": "TEXT",
+        "overrides": {
+          "data_provider": "MCC Demo Museum",
+          "default_rights": "http://creativecommons.org/licenses/by/4.0/",
+          "edm_id_uri_template": "urn:mcc-demo:record:{gek_id}",
+          "edm_aggregation_uri_template": "urn:mcc-demo:aggregation:{gek_id}"
+        },
+        "lang_keys": ["dc:title", "dc:description"],
+        "map": {
+          "title": "dc:title",
+          "date": "dcterms:created",
+          "creator": "dc:creator",
+          "language": "dc:language",
+          "place": "dcterms:spatial",
+          "extent": "dcterms:extent",
+          "description": "dc:description"
+        }
+      },
+      "exports": [
+        {"type": "edm"},
+        {"type": "passport"},
+        {"type": "roadmap", "format": "LIDO"},
+        {"type": "roadmap", "format": "MARC21"}
+      ]
+    },
+    {
+      "id": "biodiversity",
+      "file": "preset_biodiversity.json",
+      "title": "Biodiversity (Excel fusion, herbarium)",
+      "description": "Two synthetic sheets fused by occurrenceID. SCRIPT fills names from the second sheet, AI suggests the remaining four, HUMAN decides.",
+      "source": {
+        "kind": "csv_records",
+        "file": "herbarium_catalog.csv",
+        "id_column": "occurrenceID",
+        "fusion_file": "herbarium_determinations.csv",
+        "fusion_value_column": "scientificName",
+        "review_file": "herbarium_review.json"
+      },
+      "fields": [
+        {"id": "scientificName", "label": "Scientific name", "rule": "fusion", "required": true},
+        {"id": "eventDate", "label": "Event date", "rule": "iso_date", "required": false},
+        {"id": "country", "label": "Country", "rule": "trim", "required": true},
+        {"id": "locality", "label": "Locality", "rule": "trim", "required": false},
+        {"id": "recordedBy", "label": "Recorded by", "rule": "trim", "required": false},
+        {"id": "habitat", "label": "Habitat", "rule": "trim", "required": false}
+      ],
+      "exports": [
+        {"type": "dwc"},
+        {"type": "passport"}
+      ]
+    },
+    {
+      "id": "audit",
+      "file": "preset_audit.json",
+      "title": "Enterprise audit document",
+      "description": "Six synthetic audit findings. SCRIPT masks personal codes, normalises amounts and dates, AI proposes missing values, HUMAN decides.",
+      "source": {"kind": "json_records", "file": "audit_findings.json"},
+      "fields": [
+        {"id": "finding_id", "label": "Finding ID", "rule": "inventory_id", "required": true},
+        {"id": "date", "label": "Date", "rule": "iso_date", "required": true},
+        {"id": "department", "label": "Department", "rule": "trim", "required": true},
+        {"id": "amount", "label": "Amount (EUR)", "rule": "amount", "required": true},
+        {"id": "risk", "label": "Risk", "rule": "enum_map", "enum_map": "risk", "required": true},
+        {"id": "summary", "label": "Summary", "rule": "mask_codes", "required": true}
+      ],
+      "exports": [
+        {"type": "csv_final"},
+        {"type": "passport"}
+      ]
+    }
+  ]
+}

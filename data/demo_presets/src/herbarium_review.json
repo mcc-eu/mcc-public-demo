@@ -1,0 +1,15 @@
+{
+  "_comment": "Precomputed AI suggestions and reviewer decisions for the four herbarium rows that the second sheet could not resolve. Synthetic fixtures, no model is run.",
+  "ai": {
+    "OCC-0040": {"scientificName": {"value": "Pinus sylvestris L.", "confidence": 0.91}},
+    "OCC-0043": {"scientificName": {"value": "Quercus robur L.", "confidence": 0.74}},
+    "OCC-0046": {"scientificName": {"value": "Betula pubescens Ehrh.", "confidence": 0.62}},
+    "OCC-0049": {"scientificName": {"value": "Quercus petraea", "confidence": 0.40}}
+  },
+  "human": {
+    "OCC-0040|scientificName": {"accept": true, "note": "Confirmed against the sheet image."},
+    "OCC-0043|scientificName": {"accept": true, "note": "Confirmed."},
+    "OCC-0046|scientificName": {"value": "Betula pendula Roth", "note": "Reviewer corrected the species."},
+    "OCC-0049|scientificName": {"value": "Quercus robur L.", "note": "Reviewer corrected the species."}
+  }
+}

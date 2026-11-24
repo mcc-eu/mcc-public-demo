@@ -1,0 +1,102 @@
+{
+  "version": "1.1.0",
+  "description": "Quality rules for EDM museum records including metadata and content tiers.",
+  "missing_values": [
+    "-",
+    "n/a",
+    "na",
+    "nežinoma",
+    "nezinoma",
+    "neįrašyta",
+    "neirasyta",
+    "unknown",
+    "nėra",
+    "nera",
+    "0",
+    "0000-00-00",
+    "none",
+    "muziejinis objektas"
+  ],
+  "critical_edm_fields": [
+    "dc:identifier",
+    "dc:title",
+    "dc:description",
+    "dc:creator",
+    "dcterms:spatial",
+    "dcterms:created",
+    "dcterms:medium",
+    "dcterms:extent"
+  ],
+  "required_for_tier3": [
+    "dc:title",
+    "dc:creator",
+    "dcterms:created"
+  ],
+  "required_for_tier4": [
+    "dc:title",
+    "dc:creator",
+    "dcterms:created",
+    "dcterms:spatial",
+    "dc:description"
+  ],
+  "content_fields": [
+    "dc:title",
+    "dc:description"
+  ],
+  "metadata_tier": {
+    "tier_1_required": [
+      "edm:ProvidedCHO.dc:identifier",
+      "edm:ProvidedCHO.dc:title"
+    ],
+    "tier_2_required": [
+      "edm:ProvidedCHO.dc:identifier",
+      "edm:ProvidedCHO.dc:title",
+      "edm:ProvidedCHO.dc:language",
+      "edm:ProvidedCHO.edm:type",
+      "edm:ProvidedCHO.edm:rights"
+    ],
+    "tier_3_required": [
+      "edm:ProvidedCHO.dc:identifier",
+      "edm:ProvidedCHO.dc:title",
+      "edm:ProvidedCHO.dc:creator",
+      "edm:ProvidedCHO.dcterms:created",
+      "edm:ProvidedCHO.dcterms:spatial",
+      "edm:ProvidedCHO.dc:language",
+      "edm:ProvidedCHO.edm:type",
+      "edm:ProvidedCHO.edm:rights"
+    ],
+    "tier_4_required": [
+      "edm:ProvidedCHO.dc:identifier",
+      "edm:ProvidedCHO.dc:title",
+      "edm:ProvidedCHO.dc:creator",
+      "edm:ProvidedCHO.dcterms:created",
+      "edm:ProvidedCHO.dcterms:spatial",
+      "edm:ProvidedCHO.dc:subject",
+      "edm:ProvidedCHO.dc:language",
+      "edm:ProvidedCHO.edm:type",
+      "edm:ProvidedCHO.edm:rights",
+      "edm:WebResource",
+      "edm:Aggregation"
+    ]
+  },
+  "content_tier": {
+    "tier_1_required": [
+      "edm:WebResource"
+    ],
+    "tier_2_required": [
+      "edm:WebResource",
+      "edm:WebResource.edm:rights"
+    ],
+    "tier_3_required": [
+      "edm:WebResource",
+      "edm:WebResource.edm:rights",
+      "edm:Aggregation.edm:isShownBy"
+    ],
+    "tier_4_required": [
+      "edm:WebResource",
+      "edm:WebResource.edm:rights",
+      "edm:Aggregation.edm:isShownBy",
+      "edm:Aggregation.edm:aggregatedCHO"
+    ]
+  }
+}

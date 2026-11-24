@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- MCC public demo. Module: demo_site/index.html. Version 2.2.0. Date 2026-11-26.
+     Purpose: static, bilingual (EN / LT) demonstration in one short flow: choose an example, press Next through
+     four steps (received, AI proposes, SCRIPT checks, HUMAN decides) and download one result with a dataset passport.
+     Header and look follow the main site (one logo, same buttons). No upload, no server code, no external requests.
+     Data: precomputed synthetic presets. Text defaults are English; assets/demo.js swaps them through data-i18n keys
+     and updates <html lang>. The ?v= on the asset addresses equals this version so old caches are never reused. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Metadata Command Center - public demo</title>
+  <meta name="description" content="Public demonstration of the Metadata Command Center: AI, SCRIPT and HUMAN steps on synthetic data, a dataset passport and metadata exports.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script src="assets/theme.js?v=2.2.0" charset="utf-8"></script>
+  <link rel="stylesheet" href="assets/style.css?v=2.2.0">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="top">
+    <div class="container nav-inner">
+      <a href="/" class="brand-group" id="brand-link" aria-label="Metadata Command Center">
+        <!-- Same mark as the main site: colours come from CSS variables, so one logo follows both themes -->
+        <svg class="logo-svg" width="50" height="50" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="topArc" d="M 11,50 A 39,39 0 1,1 89,50" />
+            <path id="bottomArc" d="M 11,50 A 39,39 0 0,0 89,50" />
+          </defs>
+          <circle cx="50" cy="50" r="46" stroke="var(--accent)" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+          <circle cx="50" cy="50" r="32" stroke="var(--text)" stroke-width="1.5" fill="none"/>
+          <path d="M50 18 L50 82 M18 50 L82 50" stroke="var(--accent)" stroke-width="1" opacity="0.3"/>
+          <path d="M26 26 L74 74 M26 74 L74 26" stroke="var(--accent)" stroke-width="1" opacity="0.2"/>
+          <text x="50" y="57" font-family="'Inter', 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="var(--text)" text-anchor="middle" letter-spacing="1.5">MCC</text>
+          <rect x="8" y="48" width="6" height="6" fill="var(--accent)" transform="rotate(45 11 51)"/>
+          <rect x="86" y="48" width="6" height="6" fill="var(--accent)" transform="rotate(45 89 51)"/>
+          <text font-family="ui-monospace, 'Courier New', monospace" font-size="8" fill="var(--accent)" font-weight="bold" dominant-baseline="central">
+            <textPath href="#topArc" startOffset="50%" text-anchor="middle" textLength="103" lengthAdjust="spacing">EX LIBRIS</textPath>
+          </text>
+          <text font-family="ui-monospace, 'Courier New', monospace" font-size="8" fill="var(--accent)" font-weight="bold" dominant-baseline="central">
+            <textPath href="#bottomArc" startOffset="50%" text-anchor="middle" textLength="103" lengthAdjust="spacing">DIGITALIS</textPath>
+          </text>
+        </svg>
+        <span class="brand-title">Metadata Command Center</span>
+      </a>
+      <div class="top-actions">
+        <a class="btn btn-secondary" id="back-site" href="/" data-i18n="back_site">Back to the website</a>
+        <div class="lang" role="group" aria-label="Language" data-i18n-label="lang_group">
+          <button type="button" data-lang="en" lang="en" aria-label="EN, English" aria-pressed="true">EN</button>
+          <button type="button" data-lang="lt" lang="lt" aria-label="LT, lietuvių kalba" aria-pressed="false">LT</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <noscript><p class="container" data-i18n="noscript">This demonstration needs JavaScript. It sends no data anywhere.</p></noscript>
+    <p id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+    <section class="intro" aria-labelledby="h-intro">
+      <div class="container">
+        <h1 id="h-intro" data-i18n="intro_h">See how MCC turns a messy record into a checked one</h1>
+        <p class="lead" data-i18n="intro_p">Pick an example and press Next. Three helpers work one after another on invented data: AI proposes, SCRIPT checks, a person decides. Everything runs in your browser; nothing is uploaded.</p>
+        <div class="btnrow tabs" id="datasets" role="group" aria-label="Datasets" data-i18n-label="ds_group"></div>
+        <p id="dataset-desc" class="note"></p>
+      </div>
+    </section>
+
+    <section class="flow" aria-labelledby="h-steps">
+      <div class="container">
+        <h2 id="h-steps" class="sr-only" data-i18n="steps_h">Steps</h2>
+        <div class="btnrow steps" id="stages" role="group" aria-label="Pipeline stage" data-i18n-label="stages_group"></div>
+        <p id="stage-desc" class="stage-desc"></p>
+        <div class="btnrow stagenav" id="stage-nav"></div>
+      </div>
+    </section>
+
+    <section class="record" aria-labelledby="h-records">
+      <div class="container">
+        <h2 id="h-records" data-i18n="rec_h">Choose a record</h2>
+        <div class="btnrow tabs" id="reclist" role="group" aria-label="Record list" data-i18n-label="rec_list"></div>
+        <div id="detail"></div>
+        <div id="decide-bar" class="decide" hidden></div>
+      </div>
+    </section>
+
+    <section class="result" id="result" aria-labelledby="h-result" hidden>
+      <div class="container">
+        <h2 id="h-result" data-i18n="result_h">Result</h2>
+        <div id="result-body"></div>
+        <details class="more">
+          <summary data-i18n="more_h">More: passport details and other formats</summary>
+          <h3 data-i18n="passport_h">Passport details</h3>
+          <div id="passport"></div>
+          <h3 data-i18n="exports_h">Other formats</h3>
+          <ul class="exports" id="exports"></ul>
+          <p class="note langnote"><span class="chip neutral" data-i18n="roadmap_tag">ROADMAP</span> <span data-i18n="lang_review">Spelling and grammar review of the catalogue text is a planned service. In this demonstration the source text is never changed and no spelling is corrected automatically.</span></p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container"><p class="note" id="disclaimer" data-i18n="loading">Loading demonstration data.</p></div>
+  </footer>
+  <script src="assets/demo.js?v=2.2.0" charset="utf-8"></script>
+</body>
+</html>

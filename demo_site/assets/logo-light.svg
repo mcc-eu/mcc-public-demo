@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MCC logo (digital ex libris), light-background colours. Module: demo_site/assets/logo-light.svg. Version 1.0.0. Date 2026-11-25.
+     Purpose: header mark of the public demo in the default LIGHT theme (logo.svg is the dark-theme twin).
+     Same geometry and colours as the master mark of the main site; colours are fixed because CSS variables do not
+     cross an SVG image boundary. No scripts, no external references. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" role="img" aria-label="MCC">
+  <title>MCC</title>
+  <defs>
+        <path id="topArc" d="M 11,50 A 39,39 0 1,1 89,50" />
+        <path id="bottomArc" d="M 11,50 A 39,39 0 0,0 89,50" />
+    </defs>
+    <circle cx="50" cy="50" r="46" stroke="#44688f" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+    <circle cx="50" cy="50" r="32" stroke="#1e1e1e" stroke-width="1.5" fill="none"/>
+    <path d="M50 18 L50 82 M18 50 L82 50" stroke="#44688f" stroke-width="1" opacity="0.3"/>
+    <path d="M26 26 L74 74 M26 74 L74 26" stroke="#44688f" stroke-width="1" opacity="0.2"/>
+    <text x="50" y="57" font-family="'Inter', 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#1e1e1e" text-anchor="middle" letter-spacing="1.5">MCC</text>
+    <rect x="8" y="48" width="6" height="6" fill="#44688f" transform="rotate(45 11 51)"/>
+    <rect x="86" y="48" width="6" height="6" fill="#44688f" transform="rotate(45 89 51)"/>
+    <text font-family="ui-monospace, 'Courier New', monospace" font-size="8" fill="#44688f" font-weight="bold" dominant-baseline="central">
+        <textPath href="#topArc" startOffset="50%" text-anchor="middle" textLength="103" lengthAdjust="spacing">EX LIBRIS</textPath>
+    </text>
+    <text font-family="ui-monospace, 'Courier New', monospace" font-size="8" fill="#44688f" font-weight="bold" dominant-baseline="central">
+        <textPath href="#bottomArc" startOffset="50%" text-anchor="middle" textLength="103" lengthAdjust="spacing">DIGITALIS</textPath>
+    </text>
+</svg>

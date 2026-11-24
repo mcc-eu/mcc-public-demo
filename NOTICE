@@ -1,0 +1,25 @@
+MCC Platform (Micro-Component System)
+Metadata ETL platform for museums, archives and libraries.
+
+© 2026 Metadata Command Center (MCC). All rights reserved.
+Source code: All rights reserved (for evaluation purposes only).
+
+This software, its source code and configuration are proprietary and confidential.
+The code may be read and run locally solely to evaluate the public demo. No licence is
+granted by the presence of this repository or by access to it. Use, copying, modification,
+publication, sublicensing or distribution, in whole or in part, beyond that evaluation is
+prohibited without prior written permission of the copyright holder.
+
+Scope of the public demo extract:
+- This repository is a reduced, history-free extract prepared for evaluation of the public demo.
+- Source files carry a copyright header that refers to this NOTICE.
+- Synthetic datasets under data/demo_presets/src and the demo outputs generated from them
+  are licensed under Creative Commons Attribution 4.0 (CC BY 4.0).
+- Museum, archive and library data processed by the platform remain the property of their
+  respective owners and are not covered by this notice.
+
+Third-party components:
+- The builder uses the open source package pydantic, which remains under its own licence.
+
+VšĮ "3D Vilnius" (Vilnius, Lithuania) - trial-project and cultural-heritage testing partner.
+Contact for projects and cooperation: https://metadatacenter.eu, info@metadatacenter.eu
