@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<!-- MCC public demo. Module: demo_site/index.html. Version 2.2.0. Date 2026-11-26.
+<!-- MCC public demo. Module: demo_site/index.html. Version 2.5.7. Date 2026-12-01.
      Purpose: static, bilingual (EN / LT) demonstration in one short flow: choose an example, press Next through
      four steps (received, AI proposes, SCRIPT checks, HUMAN decides) and download one result with a dataset passport.
-     Header and look follow the main site (one logo, same buttons). No upload, no server code, no external requests.
-     Data: precomputed synthetic presets. Text defaults are English; assets/demo.js swaps them through data-i18n keys
-     and updates <html lang>. The ?v= on the asset addresses equals this version so old caches are never reused. -->
+     Header: brand + home icon (no text). Footer: User Guide PDF, contact e-mail, the existing trial-project page, EN/LT and Dark mode like the main site.
+     No upload, no server code, no external requests. Data: precomputed synthetic presets.
+     Text defaults are English; assets/demo.js swaps them through data-i18n keys and updates <html lang>.
+     The ?v= on the asset addresses equals this version so old caches are never reused. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -13,9 +14,10 @@
   <meta name="referrer" content="no-referrer">
   <title>Metadata Command Center - public demo</title>
   <meta name="description" content="Public demonstration of the Metadata Command Center: AI, SCRIPT and HUMAN steps on synthetic data, a dataset passport and metadata exports.">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <script src="assets/theme.js?v=2.2.0" charset="utf-8"></script>
-  <link rel="stylesheet" href="assets/style.css?v=2.2.0">
+  <link rel="icon" href="assets/favicon.png?v=2" type="image/png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="assets/favicon-dark.png?v=2" type="image/png" media="(prefers-color-scheme: dark)">
+  <script src="assets/theme.js?v=2.5.7" charset="utf-8"></script>
+  <link rel="stylesheet" href="assets/style.css?v=2.5.7">
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -45,11 +47,12 @@
         <span class="brand-title">Metadata Command Center</span>
       </a>
       <div class="top-actions">
-        <a class="btn btn-secondary" id="back-site" href="/" data-i18n="back_site">Back to the website</a>
-        <div class="lang" role="group" aria-label="Language" data-i18n-label="lang_group">
-          <button type="button" data-lang="en" lang="en" aria-label="EN, English" aria-pressed="true">EN</button>
-          <button type="button" data-lang="lt" lang="lt" aria-label="LT, lietuvių kalba" aria-pressed="false">LT</button>
-        </div>
+        <!-- Home: filled icon (visible in light theme); label is aria-label only. -->
+        <a href="/" class="btn btn-secondary btn-home" id="back-site" data-i18n-label="back_site" aria-label="Back to the website">
+          <svg class="home-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M12 3.2 2.8 11.2h2.5V21h5.4v-5.8h2.6V21h5.4v-9.8h2.5L12 3.2z"/>
+          </svg>
+        </a>
       </div>
     </div>
   </header>
@@ -60,7 +63,7 @@
 
     <section class="intro" aria-labelledby="h-intro">
       <div class="container">
-        <h1 id="h-intro" data-i18n="intro_h">See how MCC turns a messy record into a checked one</h1>
+        <h1 id="h-intro" data-i18n="intro_h">MCC turns a messy record into a checked one</h1>
         <p class="lead" data-i18n="intro_p">Pick an example and press Next. Three helpers work one after another on invented data: AI proposes, SCRIPT checks, a person decides. Everything runs in your browser; nothing is uploaded.</p>
         <div class="btnrow tabs" id="datasets" role="group" aria-label="Datasets" data-i18n-label="ds_group"></div>
         <p id="dataset-desc" class="note"></p>
@@ -102,8 +105,33 @@
   </main>
 
   <footer class="foot">
-    <div class="container"><p class="note" id="disclaimer" data-i18n="loading">Loading demonstration data.</p></div>
+    <div class="container foot-inner">
+      <div class="foot-meta">
+        <p><strong data-i18n="foot_version">Metadata Command Center (MCC) • v0.1 (TRL 6 Evaluation Core)</strong></p>
+        <p data-i18n="foot_rights">© 2026 Metadata Command Center (MCC). All rights reserved.</p>
+        <p data-i18n="foot_partner">Testing partner and contacts are listed on the main site footer.</p>
+        <p class="note" id="disclaimer" data-i18n="loading">Loading demonstration data.</p>
+      </div>
+      <div class="foot-guides">
+        <p class="foot-h" data-i18n="foot_guides_h">User guide</p>
+        <p class="note" data-i18n="foot_guides_p">Guide: what MCC does, how to use the demo, and how to check the claims.</p>
+        <a class="btn btn-secondary" id="guide-pdf" href="/MCC_Evaluator_Guide_EN.pdf" download data-i18n="foot_guide">Download (PDF)</a>
+      </div>
+      <div class="foot-contact">
+        <p class="foot-h" data-i18n="foot_contact_h">For projects and cooperation:</p>
+        <p><a href="mailto:info@metadatacenter.eu">info@metadatacenter.eu</a></p>
+        <p><a id="pilot-link" href="/pilot/" data-i18n="foot_pilot">Trial project and offer</a></p>
+      </div>
+      <div class="foot-settings">
+        <p class="foot-h" data-i18n="foot_settings">Settings</p>
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-label="lang_group">
+          <button type="button" data-lang="en" lang="en" aria-label="EN, English" aria-pressed="true">EN</button>
+          <button type="button" data-lang="lt" lang="lt" aria-label="LT, lietuvių kalba" aria-pressed="false">LT</button>
+        </div>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" data-i18n="theme_aria" data-i18n-label="theme_aria" aria-label="Dark mode" hidden>Dark mode</button>
+      </div>
+    </div>
   </footer>
-  <script src="assets/demo.js?v=2.2.0" charset="utf-8"></script>
+  <script src="assets/demo.js?v=2.5.7" charset="utf-8"></script>
 </body>
 </html>

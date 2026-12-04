@@ -199,6 +199,34 @@
     "skip_empty": true,
     "skip_if_value_in_target": true,
     "min_duplicate_value_length": 12,
+    "min_exact_duplicate_value_length": 4,
+    "digital_object_reference": {
+      "_comment": "NEXT-031 (2026-12-03). A held/unmapped value that is a photo file path or a document-system URL is routed to this std_fields key (-> edm:isShownAt/edm:object) instead of free text. Fires only when that key is still empty.",
+      "enabled": true,
+      "std_key": "NUOTRAUKOS_URL"
+    },
+    "covered_unnamed": {
+      "_comment": "NEXT-031 (operator-confirmed 2026-12-04). A nameless column whose value is already carried by a named field is not repeated in the description; the pair stays in column_audit.covered_unnamed and UNMAPPED_SOURCE_COLUMNS. same_as_tag: value equals an already written [Tag: value]. title_label: first comma part equals the record title. same_as_path: value equals the value of a dedicated LIMIS field (operator-confirmed 2026-12-04 for the inventory-table column and spec_inventorinis_nr). Saugojimo vieta, Radimo vieta, Pastabos, Iraso darbuotojas stay in the description on purpose: the LIMIS Excel has no column for them.",
+      "enabled": true,
+      "audit_key": "covered_unnamed",
+      "columns": [
+        {
+          "column": "Unnamed: 3",
+          "kind": "title_label",
+          "title_path": "skyrius_06_eksponato_duomenys.pavadinimas"
+        },
+        {
+          "column": "Unnamed: 4",
+          "kind": "same_as_tag",
+          "tag": "Kiekis"
+        },
+        {
+          "column": "Odinių dirbinių inventorinė lentelė",
+          "kind": "same_as_path",
+          "path": "skyrius_06_eksponato_duomenys.spec_inventorinis_nr"
+        }
+      ]
+    },
     "value_pipe_replacement": " | ",
     "internal_key_prefixes": [
       "_"
@@ -212,6 +240,8 @@
     "skip_values": [
       "Nenurodyta"
     ],
+    "hold_column_prefixes": [],
+    "hold_audit_key": "held_unnamed",
     "append_std_fields": [
       {
         "key": "KIEKIS",

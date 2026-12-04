@@ -1,14 +1,18 @@
-/* MCC public demo. Module: demo_site/assets/style.css. Version 2.2.0. Date 2026-11-26.
+/* MCC public demo. Module: demo_site/assets/style.css. Version 2.5.7. Date 2026-12-01.
    Purpose: monochrome layout that matches the main site (same header, one logo, same buttons and colours).
    Colour is used only for status: green = checked, amber = needs a person, red = no value, blue = links and focus.
    Status is never colour alone: every chip also carries a symbol and a text label.
-   Themes: LIGHT by default like the main site, dark only when the page is opened with ?theme=dark.
+   Themes: LIGHT by default; dark via footer toggle or ?theme=dark (same localStorage key as the main site).
    Contrast (WCAG 2.1 AA): all text colours below are >= 4.5:1 on every surface listed in :root
    (bg, panel, panel-2, hover, pressed); control borders (--ctl) and focus ring are >= 3:1.
+   Mobile (<=480px): one-column record list; detail table stacks as labelled cards (no clipped columns).
+   (v2.5.5) footer headings and Settings match the main site (bold labels; Settings uppercase mono, left-aligned).
    No external fonts, images or imports (strict CSP). */
 
 :root {
   color-scheme: light;
+  --page-width: 1360px;
+  --gutter: 40px;
   --bg: #ffffff;
   --panel: #ffffff;
   --panel-2: #f5f5f5;
@@ -66,7 +70,7 @@ h3 { font-size: 0.95rem; margin: 1rem 0 0.4rem; }
 p { margin: 0.25rem 0; }
 code, .mono { font-family: var(--mono); font-size: 0.85rem; }
 
-.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.container { max-width: var(--page-width); margin: 0 auto; padding: 0 var(--gutter); }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 .skip { position: absolute; left: 16px; top: -100px; background: var(--solid); color: var(--on-solid); padding: 10px 16px; border-radius: 4px; font-weight: 700; z-index: 10; }
@@ -79,7 +83,13 @@ header.top { border-bottom: 1px solid var(--line); background: var(--bg); }
 .brand-group { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); flex: none; }
 .logo-svg { width: 40px; height: 40px; flex-shrink: 0; }
 .brand-title { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; line-height: 1.2; }
-.top-actions { display: flex; align-items: center; gap: 12px; }
+.top-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+a.btn-home,
+a.btn-home:hover {
+  width: 2.5rem; min-width: 2.5rem; padding: 0; justify-content: center;
+  color: var(--text); /* override global a { color: link } so the icon stays visible in light theme */
+}
+.btn-home .home-ico { display: block; flex: none; }
 
 /* ---------- Buttons: outlined by default, solid for the one primary action ---------- */
 button, .btn {
@@ -94,11 +104,14 @@ button:disabled { color: var(--muted); cursor: not-allowed; }
 .btnrow { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 /* Language switch: two joined buttons; the current one is solid (not colour alone: also bold). */
-.lang { display: flex; }
-.lang button { min-width: 3rem; justify-content: center; letter-spacing: 0.06em; border-radius: 0; }
-.lang button:first-child { border-radius: 4px 0 0 4px; border-right-width: 0; }
-.lang button:last-child { border-radius: 0 4px 4px 0; }
-.lang button[aria-pressed="true"] { background: var(--solid); color: var(--on-solid); border-color: var(--solid); }
+.lang-switch { display: flex; gap: 12px; font-family: var(--mono); font-size: 0.85rem; }
+.lang-switch button {
+  background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0;
+  min-width: 0; padding: 4px 0; color: var(--muted); letter-spacing: 0.06em; cursor: pointer;
+}
+.lang-switch button:hover,
+.lang-switch button[aria-pressed="true"],
+.lang-switch button[aria-current="page"] { color: var(--text); border-bottom-color: currentColor; }
 
 /* Tabs (examples, records): the current one has a border, a tint and a bar (not colour alone). */
 .tabs button { font-weight: 500; }
@@ -175,11 +188,64 @@ dl.passport dd { margin: 0; font-family: var(--mono); font-size: 0.85rem; word-b
 .exports li { display: flex; flex-wrap: wrap; gap: 0.2rem 0.8rem; align-items: baseline; }
 .langnote { margin-top: 16px; }
 
-.foot { border-top: 1px solid var(--line); padding: 20px 0 32px; }
+.foot { border-top: 1px solid var(--line); padding: 28px 0 40px; background: var(--panel-2); }
+.foot-inner {
+  display: grid;
+  /* Same four-column rhythm as the main site footer. */
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  gap: 28px 28px;
+  align-items: start;
+}
+.foot-meta p,
+.foot-guides p,
+.foot-contact p,
+.foot-settings p { margin: 0 0 8px; }
+/* Guides and contact: bold sentence-case headings (like main-site contact). */
+.foot-h { font-weight: 700; color: var(--text); margin: 0 0 10px !important; line-height: 1.35; }
+/* Settings: identical to main-site .footer-h (small uppercase mono, bold, left-aligned). */
+.foot-settings .foot-h {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0 0 10px !important;
+  line-height: 1.35;
+}
+.foot-guides .btn { display: inline-block; margin-top: 4px; }
+.foot-contact a { white-space: nowrap; }
+.foot-contact #pilot-link { white-space: normal; }
+.foot-settings { margin: 0; padding: 0; text-align: left; }
+/* Same checkbox-style Dark mode control as the main site footer. */
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: none; border: 0; padding: 4px 0; font: inherit; font-size: 0.9rem;
+  color: var(--muted); cursor: pointer;
+}
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { color: var(--text); }
+.theme-toggle::before {
+  content: ""; width: 16px; height: 16px; border: 1.5px solid var(--ctl); border-radius: 3px;
+  background: transparent; flex: none;
+}
+.theme-toggle[aria-pressed="true"]::before {
+  background: var(--text); border-color: var(--text); box-shadow: inset 0 0 0 3px var(--panel-2);
+}
 
+@media (max-width: 1100px) {
+  .foot-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+}
+@media (max-width: 900px) {
+  .foot-inner { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  :root { --gutter: 20px; }
+}
 @media (max-width: 720px) {
-  .container { padding: 0 16px; }
-  .nav-inner { flex-wrap: wrap; padding: 12px 16px; }
+  .foot-inner { grid-template-columns: 1fr; gap: 24px; }
+  .foot-contact a { white-space: normal; }
+  .nav-inner { flex-wrap: wrap; padding: 12px var(--gutter); }
   .brand-title { font-size: 0.95rem; max-width: 9em; line-height: 1.25; }
   .intro { padding: 32px 0 24px; }
   #datasets { grid-template-columns: 1fr; }
@@ -189,4 +255,41 @@ dl.passport dd { margin: 0; font-family: var(--mono); font-size: 0.85rem; word-b
   dl.passport { grid-template-columns: 1fr; }
   dl.passport dd { margin-bottom: 6px; }
   .stage-desc { min-height: 0; }
+}
+
+/* Phone width: one column for records; table becomes stacked field cards so nothing is clipped. */
+@media (max-width: 480px) {
+  #reclist { grid-template-columns: 1fr; }
+  .tablewrap { overflow-x: visible; -webkit-overflow-scrolling: auto; }
+  .tablewrap table { min-width: 0; width: 100%; }
+  .tablewrap thead { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+  .tablewrap tbody tr {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--panel);
+    margin: 0 0 0.55rem;
+    padding: 0.55rem 0.65rem;
+  }
+  .tablewrap tbody th,
+  .tablewrap tbody td {
+    display: block;
+    width: 100%;
+    border: 0;
+    padding: 0.15rem 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .tablewrap tbody th { font-weight: 600; color: var(--text); }
+  .tablewrap tbody td { color: var(--muted, #5a5a5a); }
+  .tablewrap tbody td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin: 0.25rem 0 0.05rem;
+  }
 }

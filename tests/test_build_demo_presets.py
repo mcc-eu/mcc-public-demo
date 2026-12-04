@@ -412,6 +412,31 @@ class BilingualAccessibleUiTests(unittest.TestCase):
         htaccess = (SITE_SRC / ".htaccess").read_text(encoding="utf-8")
         self.assertIn('Header always set Cache-Control "no-cache"', htaccess)
 
+    def test_content_width_matches_the_main_site(self):
+        """Demo uses the same page width and gutter as the public site (1360px / 40px), not the older 1100px rail."""
+        self.assertIn("--page-width: 1360px", self.css)
+        self.assertIn("--gutter: 40px", self.css)
+        self.assertIn("max-width: var(--page-width)", self.css)
+        self.assertIn("padding: 0 var(--gutter)", self.css)
+        container = self.re.search(r"\.container\s*\{([^}]*)\}", self.css)
+        self.assertIsNotNone(container)
+        self.assertNotIn("1100px", container.group(1))
+
+    def test_footer_settings_match_main_site_label_style(self):
+        """Settings heading is the same small uppercase mono label as the main site; content stays left-aligned."""
+        self.assertIn(".foot-settings .foot-h", self.css)
+        self.assertIn("text-transform: uppercase", self.css)
+        self.assertIn("letter-spacing: 0.06em", self.css)
+        self.assertNotIn("justify-self: end", self.css)
+        self.assertNotIn("text-align: right", self.css)
+
+    def test_phone_layout_stacks_the_record_table_and_list(self):
+        """At 480px the record list is one column and the detail table stacks so columns are not clipped."""
+        self.assertIn("@media (max-width: 480px)", self.css)
+        self.assertIn("#reclist { grid-template-columns: 1fr; }", self.css)
+        self.assertIn("display: block", self.css)
+        self.assertIn("data-label", (SITE_SRC / "assets" / "demo.js").read_text(encoding="utf-8"))
+
     def test_one_glossary_with_the_main_site(self):
         """Lithuanian prose says DI, SKRIPTAS, ŽMOGUS; the passport is the dataset passport; no leftover old names."""
         lt, en = self.dict["lt"], self.dict["en"]
@@ -426,14 +451,51 @@ class BilingualAccessibleUiTests(unittest.TestCase):
             self.assertNotRegex(text, r"(?i)certified asset|reviewer")
         self.assertNotRegex(self.html, r"(?i)certified asset")
 
-    def test_back_link_to_the_site_and_access_note(self):
-        """The header links back to the main site by a relative path (no external reference); the note says the demo is open."""
-        self.assertIn('id="back-site" href="/"', self.html)
-        self.assertIn('class="btn btn-secondary" id="back-site"', self.html)   # same look as "Write to us" on the site
+    def test_header_home_icon_and_footer_language(self):
+        """Header keeps a home control as icon only; EN/LT live in the footer like the main site."""
+        self.assertIn('id="brand-link"', self.html)
+        self.assertIn('id="back-site"', self.html)
+        self.assertIn("btn-home", self.html)
+        self.assertIn("home-ico", self.html)
+        self.assertIn('data-i18n-label="back_site"', self.html)
+        self.assertNotRegex(self.html, r'id="back-site"[^>]*>[^<]*Back')
+        self.assertNotRegex(self.html, r'id="back-site"[^>]*>[^<]*Atgal')
+        self.assertEqual(self.dict["lt"]["back_site"], "Atgal į svetainę")
+        self.assertLess(self.html.index("<footer"), self.html.index('data-lang="en"'))
         self.assertIn('"/lt/" : "/"', self.js)
         self.assertNotIn("http", self.html.split("<body>", 1)[1])
+
+    def test_footer_has_site_info_and_language_matched_guide_pdf(self):
+        """Footer: User Guide PDF, public info@ mailbox, EN/LT settings like the main site."""
+        self.assertIn('id="guide-pdf"', self.html)
+        self.assertIn('href="/MCC_Evaluator_Guide_EN.pdf"', self.html)
+        self.assertIn("MCC_Evaluator_Guide_LT.pdf", self.js)
+        self.assertIn('id="pilot-link"', self.html)
+        self.assertIn('href="/pilot/"', self.html)
+        self.assertIn('"/lt/bandomasis-projektas/"', self.js)
+        self.assertEqual(self.dict["lt"]["foot_pilot"], "Bandomasis projektas ir pasiūlymas")
+        self.assertEqual(self.dict["en"]["foot_pilot"], "Trial project and offer")
+        self.assertIn("foot-inner", self.html)
+        self.assertIn("foot-settings", self.html)
+        self.assertIn("lang-switch", self.html)
+        self.assertIn('mailto:info@metadatacenter.eu', self.html)
+        self.assertLess(self.html.index("<footer"), self.html.index('data-lang="en"'))
         for lang in ("en", "lt"):
-            self.assertTrue(self.dict[lang]["back_site"])
+            for key in ("foot_version", "foot_rights", "foot_partner", "foot_guides_h",
+                        "foot_guides_p", "foot_guide", "foot_contact_h", "foot_settings"):
+                self.assertTrue(self.dict[lang][key].strip(), (lang, key))
+            self.assertNotIn("foot_mail_prefix", self.dict[lang])
+        self.assertEqual(self.dict["lt"]["foot_guides_h"], "Naudotojo gidas")
+        self.assertEqual(self.dict["lt"]["foot_guide"], "Atsisiųsti (PDF)")
+        self.assertNotRegex(self.dict["lt"]["foot_guide"], r"(?i)\bfail")
+        self.assertIn('class="foot-h" data-i18n="foot_contact_h"', self.html)
+        self.assertIn('mailto:info@metadatacenter.eu', self.html)
+        self.assertNotIn("el.p.", self.html)
+        self.assertIn("minmax(0, 1.5fr) repeat(3, minmax(0, 1fr))", self.css)
+        self.assertIn("white-space: nowrap", self.css)
+        self.assertIn('id="theme-toggle"', self.html)
+        self.assertIn("theme-toggle", self.css)
+        self.assertEqual(self.dict["lt"]["theme_aria"], "Tamsusis režimas")
 
     def test_every_visible_text_is_a_defined_key_and_old_blocks_are_gone(self):
         """No raw key can reach the page (guide_text, access_note, back_site were seen as plain text by visitors)."""
@@ -481,16 +543,20 @@ class BilingualAccessibleUiTests(unittest.TestCase):
         pattern = r"--([\w-]+):\s*(#[0-9a-fA-F]{6});"
         return {"light": dict(self.re.findall(pattern, light_css)), "dark": dict(self.re.findall(pattern, dark_css))}
 
-    def test_light_is_the_default_and_dark_comes_from_the_site_choice(self):
-        """The demo is light unless the main site passes ?theme=dark (no storage in the demo)."""
+    def test_light_is_the_default_and_dark_toggle_matches_the_main_site(self):
+        """Light by default; ?theme= from the main site; footer toggle uses the shared mcc-theme localStorage key."""
         self.assertIn('color-scheme: light', self.css)
         self.assertNotIn("prefers-color-scheme", self.css)
         theme_js = (SITE_SRC / "assets" / "theme.js").read_text(encoding="utf-8")
         self.assertIn('get("theme")', theme_js)
-        for banned in ("localStorage", "sessionStorage", "document.cookie", "eval(", "fetch("):
+        self.assertIn('localStorage', theme_js)
+        self.assertIn('"mcc-theme"', theme_js)
+        self.assertIn("theme-toggle", theme_js)
+        for banned in ("sessionStorage", "document.cookie", "eval(", "fetch("):
             self.assertNotIn(banned, theme_js)
         self.assertIn('<script src="assets/theme.js?v=', self.html)
         self.assertLess(self.html.index("assets/theme.js"), self.html.index("assets/style.css"))
+        self.assertIn('id="theme-toggle"', self.html)
 
     def test_text_contrast_is_at_least_4_5(self):
         for theme, colours in self._palettes().items():
@@ -527,7 +593,8 @@ class BilingualAccessibleUiTests(unittest.TestCase):
 
     def test_favicon_logo_and_description(self):
         """Own favicon and logo (text SVG, no script, no external reference); decorative logo has empty alt."""
-        self.assertIn('<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">', self.html)
+        self.assertIn('<link rel="icon" href="assets/favicon.png?v=2" type="image/png" media="(prefers-color-scheme: light)">', self.html)
+        self.assertIn('<link rel="icon" href="assets/favicon-dark.png?v=2" type="image/png" media="(prefers-color-scheme: dark)">', self.html)
         # One logo only: the same inline mark as the main site, coloured by CSS variables in both themes
         self.assertEqual(self.html.count('<svg class="logo-svg"'), 1)
         self.assertIn('aria-hidden="true" focusable="false"', self.html)

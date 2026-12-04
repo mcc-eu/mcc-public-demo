@@ -2,9 +2,11 @@
 # Proprietary and confidential. Use, copying or distribution without written permission is prohibited. See NOTICE.
 # -----------------------------------------------------------------------------
 # MCC Module: metadata.text_rules
-# Version: 1.1.1
-# Date: 2026-11-25
-# Changelog: 1.1.1 - public_description tidies the punctuation left behind when a box number is
+# Version: 1.1.3
+# Date: 2026-12-02
+# Changelog: 1.1.3 - Tuščias sąrašas nebeišima bevardžių eilučių. Jos lieka apraše.
+#            1.1.2 - [Unnamed: N: ...] eilutės išeina iš aprašo ir grąžinamos atskirai.
+#            1.1.1 - public_description tidies the punctuation left behind when a box number is
 #                    removed ('Dėžė 3.' no longer leaves a lone full stop).
 #            1.1.0 - DEC-055 deterministic filter for model output (year, inventory
 #                    number, personal code masking + checksum), DETERMINISTIC_FILTER block.
@@ -28,7 +30,7 @@ from functools import lru_cache
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 logger = logging.getLogger("mcc.metadata.text_rules")
-MODULE_VERSION = "1.1.1"
+MODULE_VERSION = "1.1.3"
 
 # Fallbacks only when the JSON block is missing. Real values live in config.
 _FALLBACK_DASH_CHARS = "\u2010\u2011\u2012\u2013\u2014\u2015\u2212\ufe58\ufe63\uff0d"
@@ -289,6 +291,57 @@ def _tidy_punctuation(line: str) -> str:
     value = re.sub(r"\s+([,.;:])", r"\1", line)
     value = re.sub(r"([.!?])(?:\s*\.)+", r"\1", value)
     return value.strip(" |;,")
+
+
+def pull_held_column_lines(text: Any, prefixes: Any = None) -> tuple:
+    """Take [Unnamed: N: value] lines out of a description.
+
+    Returns the text a person should read, and the held pairs
+    {"column", "value"}. The values are not dropped; the caller keeps them.
+    """
+    try:
+        raw = str(text or "")
+        if prefixes is None:
+            heads = ["Unnamed:"]
+        else:
+            heads = [str(item).strip() for item in prefixes if str(item).strip()]
+        if not raw.strip() or not heads:
+            return raw.strip(), []
+        kept = []
+        held = []
+        for line in raw.split("\n"):
+            stripped = line.strip()
+            pair = _held_column_pair(stripped, heads)
+            if pair is None:
+                kept.append(line)
+            else:
+                held.append(pair)
+        return "\n".join(kept).strip(), held
+    except Exception:
+        logger.exception("pull_held_column_lines failed")
+        return str(text or "").strip(), []
+
+
+def _held_column_pair(line: str, prefixes: list) -> dict | None:
+    """Parse one [Prefix …: value] line. None when the line is ordinary text."""
+    if len(line) < 4 or not line.startswith("[") or not line.endswith("]"):
+        return None
+    inner = line[1:-1]
+    folded = inner.casefold()
+    for prefix in prefixes:
+        head = prefix.casefold()
+        if not folded.startswith(head):
+            continue
+        rest = inner[len(prefix):]
+        sep = rest.find(":")
+        if sep < 0:
+            return None
+        column = (prefix + rest[:sep]).strip()
+        value = rest[sep + 1:].strip()
+        if not column or not value:
+            return None
+        return {"column": column, "value": value}
+    return None
 
 
 def public_description(text: Any, cfg: Any = None) -> str:

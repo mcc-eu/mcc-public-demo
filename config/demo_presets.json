@@ -40,7 +40,7 @@
   "forbidden_local_file": "config/demo_forbidden.local.json",
   "forbidden_patterns": [
     "[A-Za-z]:\\\\",
-    "[\\w.+-]+@[\\w-]+\\.[A-Za-z]{2,}"
+    "[\\w.+-]+@(?!metadatacenter\\.eu\\b)[\\w.-]+\\.[A-Za-z]{2,}"
   ],
   "presets": [
     {

@@ -1,7 +1,8 @@
-/* MCC public demo. Module: demo_site/assets/demo.js. Version 2.2.0. Date 2026-11-26.
+/* MCC public demo. Module: demo_site/assets/demo.js. Version 2.5.7. Date 2026-12-01.
    Purpose: renders precomputed presets (AI -> SCRIPT -> HUMAN) as one short flow (a record table whose last
    column follows the step, decisions inline) and a live dataset passport with one result download.
    Bilingual (EN / LT) with the whole dictionary in this file, WCAG 2.1 AA oriented.
+   Footer: User Guide PDF (language-matched), public info@ mailbox, link to the existing trial page, EN/LT switch like the main site.
    Only same-origin GET of static JSON. Text is set through textContent only. No dynamic code,
    no storage, no tracking. */
 (function () {
@@ -17,6 +18,7 @@
       "noscript": "This demonstration needs JavaScript. It sends no data anywhere.",
       "lang_group": "Language",
       "back_site": "Back to the website",
+      "theme_aria": "Dark mode",
       "ds_group": "Datasets",
       "stages_group": "Pipeline stage",
       "rec_h": "Choose a record",
@@ -147,7 +149,7 @@
       "note.amount_bad": "not a plain amount",
       "note.enum_bad": "unknown value",
       "note.masked": "{0} personal code(s) masked",
-      "intro_h": "See how MCC turns a messy record into a checked one",
+      "intro_h": "MCC turns a messy record into a checked one",
       "intro_p": "Pick an example and press Next. Three helpers work one after another on invented data: AI proposes, SCRIPT checks, a person decides. Everything runs in your browser; nothing is uploaded.",
       "steps_h": "Steps",
       "decide_left": "Waiting for a person: {0}",
@@ -161,7 +163,16 @@
       "download_file": "File: {0}",
       "more_h": "More: passport details and other formats",
       "passport_h": "Passport details",
-      "exports_h": "Other formats"
+      "exports_h": "Other formats",
+      "foot_version": "Metadata Command Center (MCC) • v0.1 (TRL 6 Evaluation Core)",
+      "foot_rights": "© 2026 Metadata Command Center (MCC). All rights reserved.",
+      "foot_partner": "Testing partner and contacts are listed on the main site footer.",
+      "foot_guides_h": "User guide",
+      "foot_guides_p": "Guide: what MCC does, how to use the demo, and how to check the claims.",
+      "foot_guide": "Download (PDF)",
+      "foot_contact_h": "For projects and cooperation:",
+      "foot_pilot": "Trial project and offer",
+      "foot_settings": "Settings"
     },
     // END en
     // BEGIN lt
@@ -172,6 +183,7 @@
       "noscript": "Šiai demonstracijai reikia JavaScript. Niekas niekur nesiunčiama.",
       "lang_group": "Kalba",
       "back_site": "Atgal į svetainę",
+      "theme_aria": "Tamsusis režimas",
       "ds_group": "Duomenų rinkiniai",
       "stages_group": "Proceso etapas",
       "rec_h": "Pasirinkite įrašą",
@@ -302,7 +314,7 @@
       "note.amount_bad": "tai nėra paprasta suma",
       "note.enum_bad": "nežinoma reikšmė",
       "note.masked": "užmaskuota asmens kodų: {0}",
-      "intro_h": "Pažiūrėkite, kaip MCC netvarkingą įrašą paverčia patikrintu",
+      "intro_h": "Netvarkingą įrašą paverčiame patikrintu",
       "intro_p": "Pasirinkite pavyzdį ir spauskite „Toliau“. Trys padėjėjai dirba paeiliui su išgalvotais duomenimis: DI pasiūlo, SKRIPTAS patikrina, ŽMOGUS nusprendžia. Viskas vyksta jūsų naršyklėje, nieko neįkeliama.",
       "steps_h": "Žingsniai",
       "decide_left": "Laukia žmogaus sprendimo: {0}",
@@ -316,7 +328,16 @@
       "download_file": "Rinkmena: {0}",
       "more_h": "Daugiau: paso duomenys ir kiti formatai",
       "passport_h": "Paso duomenys",
-      "exports_h": "Kiti formatai"
+      "exports_h": "Kiti formatai",
+      "foot_version": "Metadata Command Center (MCC) • v0.1 (TRL 6 Evaluation Core)",
+      "foot_rights": "© 2026 Metadata Command Center (MCC). Visos teisės saugomos.",
+      "foot_partner": "Testavimo partneris ir kontaktai nurodyti pagrindinės svetainės poraštėje.",
+      "foot_guides_h": "Naudotojo gidas",
+      "foot_guides_p": "Vadovas: ką daro MCC, kaip naudotis demo ir kaip patikrinti teiginius.",
+      "foot_guide": "Atsisiųsti (PDF)",
+      "foot_contact_h": "Dėl projektų ir bendradarbiavimo:",
+      "foot_pilot": "Bandomasis projektas ir pasiūlymas",
+      "foot_settings": "Nustatymai"
     }
     // END lt
   };
@@ -495,18 +516,30 @@
   function applyStatic() {
     document.documentElement.setAttribute("lang", state.lang);
     document.title = t("title");
-    // Both the logo and the back button lead to the main site in the same language.
-    ["back-site", "brand-link"].forEach(function (id) {
+    // Brand and home icon lead to the main site in the same language; EN/LT live in the footer.
+    var home = state.lang === "lt" ? "/lt/" : "/";
+    ["brand-link", "back-site"].forEach(function (id) {
       var link = byId(id);
-      if (link) { link.setAttribute("href", state.lang === "lt" ? "/lt/" : "/"); }
+      if (link) { link.setAttribute("href", home); }
     });
+    var guide = byId("guide-pdf");
+    if (guide) {
+      guide.setAttribute("href", state.lang === "lt" ? "/MCC_Evaluator_Guide_LT.pdf" : "/MCC_Evaluator_Guide_EN.pdf");
+    }
+    var pilot = byId("pilot-link");
+    if (pilot) {
+      pilot.setAttribute("href", state.lang === "lt" ? "/lt/bandomasis-projektas/" : "/pilot/");
+    }
     var nodes = document.querySelectorAll("[data-i18n]");
     for (var i = 0; i < nodes.length; i += 1) { nodes[i].textContent = t(nodes[i].getAttribute("data-i18n")); }
     var labels = document.querySelectorAll("[data-i18n-label]");
     for (var j = 0; j < labels.length; j += 1) { labels[j].setAttribute("aria-label", t(labels[j].getAttribute("data-i18n-label"))); }
     var langButtons = document.querySelectorAll("[data-lang]");
     for (var k = 0; k < langButtons.length; k += 1) {
-      langButtons[k].setAttribute("aria-pressed", String(langButtons[k].getAttribute("data-lang") === state.lang));
+      var on = langButtons[k].getAttribute("data-lang") === state.lang;
+      langButtons[k].setAttribute("aria-pressed", String(on));
+      if (on) { langButtons[k].setAttribute("aria-current", "page"); }
+      else { langButtons[k].removeAttribute("aria-current"); }
     }
   }
 
@@ -658,20 +691,25 @@
     cols.forEach(function (c) { var th = el("th", null, c); th.scope = "col"; head.appendChild(th); });
     var thead = el("thead"); thead.appendChild(head); table.appendChild(thead);
     var tbody = el("tbody");
+    function cell(cls, text, label) {
+      var td = el("td", cls, text);
+      if (label) { td.setAttribute("data-label", label); }
+      return td;
+    }
     rec.fields.forEach(function (f) {
       var tr = el("tr");
       var th = el("th", null, fieldLabel(f) + (f.required ? "" : " " + t("optional"))); th.scope = "row"; tr.appendChild(th);
-      tr.appendChild(el("td", "src", f.source || t("empty")));
+      tr.appendChild(cell("src", f.source || t("empty"), cols[1]));
       if (state.stage === 2) {
-        tr.appendChild(el("td", null, f.ai ? shown(f.field, f.ai.value) + " (" + t("confidence", f.ai.confidence.toFixed(2)) + ")" : "-"));
+        tr.appendChild(cell(null, f.ai ? shown(f.field, f.ai.value) + " (" + t("confidence", f.ai.confidence.toFixed(2)) + ")" : "-", cols[2]));
       } else if (state.stage === 3) {
-        var td = el("td", null, f.script && f.script.ok ? f.script.value : (f.proposed || "-"));
+        var td = cell(null, f.script && f.script.ok ? f.script.value : (f.proposed || "-"), cols[2]);
         if (f.script && f.script.note) { td.appendChild(el("div", "note", noteText(f.script.note))); }
         var st = el("div"); st.appendChild(chip(f.light_before)); td.appendChild(st);
         td.appendChild(el("div", "note", t("reason." + f.reason)));
         tr.appendChild(td);
       } else if (state.stage >= 4) {
-        var fin = el("td");
+        var fin = cell(null, "", cols[2]);
         finalCell(fin, f, rec);
         tr.appendChild(fin);
       }
