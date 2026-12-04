@@ -177,7 +177,7 @@
     // END en
     // BEGIN lt
     lt: {
-      "title": "Metadatų valdymo centras - viešoji demonstracija",
+      "title": "Metaduomenų valdymo centras – viešoji demonstracija",
       "skip": "Eiti prie turinio",
       "loading": "Įkeliami demonstracijos duomenys.",
       "noscript": "Šiai demonstracijai reikia JavaScript. Niekas niekur nesiunčiama.",
@@ -195,7 +195,7 @@
       "stage2": "DI pasiūlo",
       "stage3": "SKRIPTAS patikrina",
       "stage4": "ŽMOGUS nusprendžia",
-      "stage1_text": "Įrašo pradinė būsena: netvarkingas ir neišsamus. Spauskite „Toliau“, kad pamatyti eigą.",
+      "stage1_text": "Įrašo pradinė būsena: netvarkingas ir neišsamus. Spauskite „Toliau“, kad pamatytumėte eigą.",
       "stage2_text": "DI perskaito tekstą ir pasiūlo trūkstamas reikšmes. Jis tik siūlo, niekada nesprendžia.",
       "stage3_text": "SKRIPTAS taiko nustatytas taisykles: sutvarko datas ir formatus ir pažymi abejotinas reikšmes.",
       "stage4_text": "ŽMOGUS nusprendžia viską. Tada rezultatas užantspauduojamas.",

@@ -1,7 +1,17 @@
 {
-  "version": "1.2.21",
-  "last_updated": "2026-09-11",
+  "version": "1.2.22",
+  "last_updated": "2026-12-04",
   "description": "Canonical mapping from source Excel columns to MCC standard fields. Dual-key: parent_object_id / Pagrindinio objekto ID.",
+  "input_helper_copies": {
+    "_comment": "NEXT-041. A machine-made copy such as X_parsed.csv is not read when its Excel original X.xlsx lies beside it (the copy has no real header row and doubles the rows). A copy without an original is still read.",
+    "skip_patterns": [
+      "*_parsed.csv"
+    ],
+    "source_extensions": [
+      ".xlsx",
+      ".xls"
+    ]
+  },
   "STANDARTIZUOTI_RAKTAI": {
     "PAVADINIMAS": [
       "Pavadinimas",
@@ -195,6 +205,15 @@
     "limis_description_path": "skyrius_06_eksponato_duomenys.aprasymas",
     "edm_apply": false,
     "fallback_formatting_template": "[{column_name}: {value}]",
+    "column_labels": {
+      "_comment": "NEXT-039 (operator-confirmed 2026-12-04). Visible tag label for a nameless spreadsheet column. pattern is a full-match regex on the source header, label may use \\1. The audit keeps the real header (Unnamed: N). Replace the label when the institution names the column.",
+      "rules": [
+        {
+          "pattern": "Unnamed: (\\d+)",
+          "label": "Papildomas laukas \\1"
+        }
+      ]
+    },
     "unmapped_bag_key": "UNMAPPED_SOURCE_COLUMNS",
     "skip_empty": true,
     "skip_if_value_in_target": true,
@@ -246,6 +265,10 @@
       {
         "key": "KIEKIS",
         "column_name": "Kiekis"
+      },
+      {
+        "key": "APRASAS",
+        "column_name": "Kitas aprašas"
       }
     ],
     "append_limis_paths": [
